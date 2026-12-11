@@ -1,7 +1,7 @@
 # AGENTS.md
 
-This file is the entry point for AI coding agents working in this repository. Keep it small: detailed guidance lives under
-`.agents/`, and discoverable repo skills live under `.agents/skills/*/SKILL.md`.
+This file is the entry point for AI coding agents working in this repository. Keep it small: each rule below is the
+one-line form, and its explanation lives in the linked `.agents/` file.
 
 ## Start Here
 
@@ -17,16 +17,16 @@ Read these only when the task touches their area:
   local plugins.
 - [.agents/upstream-sync.md](.agents/upstream-sync.md): how upstream's `main` and `dev` relate, and why this fork
   tracks `upstream/main` only.
-- [.agents/worktrees.md](.agents/worktrees.md): worktree hygiene across Claude Code, Codex, and Gemini.
 - [.agents/setting-changes.md](.agents/setting-changes.md): whether a changed setting is patched live, re-applies the
   profile, or asks for an Android VPN restart.
 - [.agents/surfaces.md](.agents/surfaces.md): fill levels, selection and status colors, and the few borders that
   remain, for any change to how a surface is colored.
-- [.agents/agent-config.md](.agents/agent-config.md): how to choose between `AGENTS.md`, `.agents`, skills, Codex config,
-  command rules, and hooks.
+- [.agents/ios-measurements.md](.agents/ios-measurements.md): measured iOS values the iOS-style surfaces and motion
+  follow, and the deliberate deviations from them.
+- [.agents/agent-config.md](.agents/agent-config.md): where agent guidance belongs, the repo skills in
+  `.agents/skills/`, and worktree hygiene.
 - [.agents/flutter-upgrade.md](.agents/flutter-upgrade.md): SDK-pinned workarounds to recheck before changing the
   Flutter version.
-- [.agents/skills.md](.agents/skills.md): index of repo-scoped skills in `.agents/skills/`.
 
 ## Highest Priority Rules
 
@@ -46,7 +46,7 @@ Read these only when the task touches their area:
   kill a YuClash instance by name; the user's own instance is not yours to close. See
   [.agents/rules.md](.agents/rules.md).
 - Use `flutter test`, not `dart test`, because models pull in Flutter types.
-- Use a Flutter that matches CI's `FLUTTER_VERSION` in `.github/workflows/build.yaml` (currently 3.47.1). There is no
+- Use a Flutter that matches CI's `FLUTTER_VERSION` in `.github/workflows/build.yaml` (currently 3.50.0). There is no
   `.fvmrc`; an older SDK cannot even resolve this project's dependencies.
 - After every Android release build, preserve the R8 mapping that covers app and bundled `service` code by copying
   `build/app/outputs/mapping/release/mapping.txt` beside the release artifact as `app-release-mapping.txt`.
@@ -59,7 +59,9 @@ Read these only when the task touches their area:
 - Keep start/stop/restart paths latest-intent-safe. Flutter-to-Android service commands are deliberately optimistic, while
   native state serializes the actual work; desktop lifecycle results distinguish applied, coalesced, and superseded
   requests.
-- Round every corner with a superellipse, pills included: `AppShape`/`AppRadius` tokens from `lib/ui/shape.dart`,
+- Never write machine-local identifiers into the repository: the home directory or user name, an absolute checkout
+  path, the host name, or a personal email. Use `$HOME`, a repository-relative path, or a placeholder.
+- Round every corner with a superellipse, pills included: `AppShape`/`AppRadius` tokens from `prism_ui/lib/shape.dart`,
   never `StadiumBorder`, `RoundedRectangleBorder`, `ClipRRect`, `drawRRect`, or a `borderRadius` on `BoxDecoration` or
   `InkWell`. `test/lint/superellipse_corners_test.dart` enforces it; see the Corner Radius section of
   [.agents/rules.md](.agents/rules.md).
@@ -74,6 +76,5 @@ Read these only when the task touches their area:
 
 ## Repo Skills
 
-Use repo skills from `.agents/skills/` when a task matches their descriptions; `.claude/skills/` symlinks expose the
-same skills to Claude Code. Current skills cover localization, UI work, core/platform changes, and pre-commit
-structural quality review.
+Use the skills in `.agents/skills/` when a task matches their descriptions; `.claude/skills/` symlinks expose them to
+Claude Code. They cover localization, UI work, UI performance, core/platform changes, and pre-commit structural review.

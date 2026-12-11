@@ -4,61 +4,10 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/action.dart';
 import 'package:fl_clash/ui/ui.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'error.dart';
-
-Future<void> showV2boardAccountDialog(BuildContext context) async {
-  await dialogs.showCommonDialog<void>(
-    context: context,
-    child: const V2boardAccountDialog(),
-  );
-}
-
-class V2boardAccountDialog extends ConsumerWidget {
-  const V2boardAccountDialog({super.key});
-
-  Future<void> _refresh(BuildContext context, WidgetRef ref) async {
-    try {
-      await ref.read(v2boardActionProvider.notifier).refreshSubscription();
-      if (context.mounted) {
-        context.showNotifier(context.appLocalizations.subscriptionUpdated);
-      }
-    } catch (_) {}
-  }
-
-  Future<void> _logout(BuildContext context, WidgetRef ref) async {
-    Navigator.of(context).pop();
-    await ref.read(v2boardActionProvider.notifier).logout();
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(v2boardActionProvider);
-    final session = state.session;
-    final appLocalizations = context.appLocalizations;
-    return CommonDialog(
-      title: appLocalizations.v2boardAccount,
-      actions: [
-        TextButton(
-          onPressed: state.loading ? null : () => _logout(context, ref),
-          child: Text(appLocalizations.logout),
-        ),
-        FilledButton.icon(
-          onPressed: state.loading ? null : () => _refresh(context, ref),
-          icon: state.loading
-              ? const CommonCircleLoading(size: 18)
-              : const GlyphIcon(AppGlyphs.sync, fill: 1),
-          label: Text(appLocalizations.refreshSubscription),
-        ),
-      ],
-      child: session == null
-          ? const SizedBox.shrink()
-          : const V2boardAccountOverviewView(),
-    );
-  }
-}
 
 class V2boardAccountAvatar extends StatelessWidget {
   final V2boardSession session;
@@ -240,7 +189,7 @@ class V2boardAccountPanel extends ConsumerWidget {
     try {
       await ref.read(v2boardActionProvider.notifier).refreshSubscription();
       if (context.mounted) {
-        context.showNotifier(context.appLocalizations.subscriptionUpdated);
+        dialogs.showBanner(context.appLocalizations.subscriptionUpdated);
       }
     } catch (_) {}
   }
@@ -261,13 +210,13 @@ class V2boardAccountPanel extends ConsumerWidget {
     final state = ref.watch(v2boardActionProvider);
     final appLocalizations = context.appLocalizations;
     final signedIn = state.session != null;
-    return Material(
-      color: context.colorScheme.surfaceContainer,
+    return ColoredBox(
+      color: SurfaceLevel.page.colorOf(context.colorScheme),
       child: SafeArea(
         child: Column(
           children: [
             SizedBox(
-              height: kToolbarHeight,
+              height: pageToolbarHeight,
               child: Row(
                 children: [
                   const SizedBox(width: 20),
@@ -279,9 +228,7 @@ class V2boardAccountPanel extends ConsumerWidget {
                   ),
                   if (onClose != null)
                     IconButton(
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).closeButtonTooltip,
+                      tooltip: UiLocalizations.of(context).close,
                       onPressed: onClose,
                       icon: const GlyphIcon(AppGlyphs.close),
                     ),

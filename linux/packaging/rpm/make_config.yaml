@@ -46,5 +46,3 @@ generic_name: YuClash
 group: Applications/Internet
 
 startup_notify: true
-
-startup_wm_class: com.yucloud.clash

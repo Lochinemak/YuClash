@@ -6,7 +6,7 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/ui.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 
 import '../helpers/glyph_finders.dart';
 import '../helpers/test_app.dart';
@@ -64,7 +64,7 @@ Future<_TestV2boardAction> _pumpLogin(
           : V2boardLoginPage(state: state),
     ),
   );
-  // A running CommonCircleLoading or CircularProgressIndicator never settles.
+  // A running ActivityIndicator never settles.
   if (settle) {
     await tester.pumpAndSettle();
   } else {
@@ -85,7 +85,7 @@ void main() {
         settle: false,
       );
 
-      expect(find.byType(CommonCircleLoading), findsOneWidget);
+      expect(find.byType(ActivityIndicator), findsOneWidget);
       expect(find.text('protected'), findsNothing);
       expect(action.initializeCalls, 1);
     });
@@ -198,7 +198,7 @@ void main() {
         settle: false,
       );
 
-      expect(find.byType(CommonCircleLoading), findsOneWidget);
+      expect(find.byType(ActivityIndicator), findsOneWidget);
       expect(find.byGlyph(AppGlyphs.lockOpen), findsNothing);
       expect(
         tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
@@ -224,7 +224,7 @@ void main() {
       );
 
       // The error paragraph is an extra Text beyond the static labels.
-      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(ActivityIndicator), findsNothing);
       expect(find.byGlyph(AppGlyphs.lockOpen), findsOneWidget);
     });
 

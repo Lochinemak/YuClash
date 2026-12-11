@@ -5,13 +5,14 @@ import 'package:fl_clash/common/system_dns.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/ui.dart';
 import 'package:fl_clash/views/v2board/account.dart';
 import 'package:fl_clash/widgets/icon.dart';
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AppStateManager extends ConsumerStatefulWidget {
@@ -63,11 +64,8 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
         ref.read(setupActionProvider.notifier).syncSuspend();
       }
     });
-    final systemDns = systemDnsCoordinator;
-    if (systemDns != null) {
-      ref.listenManual(shouldPatchSystemDnsProvider, (prev, next) {
-        unawaited(systemDns.sync(next));
-      }, fireImmediately: true);
+    if (system.isMacOS && !safeModeBuild) {
+      unawaited(restoreLegacySystemDns());
     }
   }
 
@@ -91,6 +89,10 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
     _updateVisible(state);
     if (state == AppLifecycleState.resumed) {
       unawaited(ref.read(locationPermissionsProvider.notifier).refresh());
+      // A certificate removed meanwhile stops decryption before the next start.
+      if (rsFeature && ref.read(patchClashConfigProvider).mitm.enable) {
+        unawaited(ref.read(mitmTrustStateProvider.notifier).refresh());
+      }
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) {
           return;
@@ -146,14 +148,12 @@ class _Sidebar extends ConsumerWidget {
     required this.currentIndex,
     required this.viewMode,
     required this.onSelected,
-    this.footer,
   });
 
   final List<NavigationItem> items;
   final int currentIndex;
   final ViewMode viewMode;
   final void Function(int index) onSelected;
-  final Widget? footer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -184,7 +184,6 @@ class _Sidebar extends ConsumerWidget {
         isMacOS: system.isMacOS,
         version: version,
       ),
-      footer: footer,
     );
   }
 }
@@ -202,7 +201,6 @@ class AppSidebarContainer extends ConsumerStatefulWidget {
 class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
   static const _accountPanelWidth = 320.0;
 
-  final _drawerKey = GlobalKey<ScaffoldState>();
   bool _accountPanelOpen = false;
 
   @override
@@ -240,8 +238,15 @@ class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
     });
   }
 
-  void _openDrawer() {
-    _drawerKey.currentState?.openDrawer();
+  void _openAccountSheet() {
+    showModalSideSheet<void>(
+      context: context,
+      builder: (sheetContext) {
+        return V2boardAccountPanel(
+          onClose: () => Navigator.of(sheetContext).pop(),
+        );
+      },
+    );
   }
 
   void _toggleAccountPanel() {
@@ -295,7 +300,7 @@ class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
         children: [
           AnimatedVisibility.sidebar(
             visible: hasSidebar,
-            child: Material(
+            child: Surface(
               color: backdropOpacity != null
                   ? chrome.withValues(alpha: backdropOpacity)
                   : chrome,
@@ -304,14 +309,24 @@ class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
                 context: context,
                 removeLeft: !isLtr,
                 removeRight: isLtr,
-                child: _Sidebar(
-                  items: navigationItems,
-                  currentIndex: currentIndex,
-                  viewMode: viewMode,
-                  onSelected: (index) {
-                    _handleToPage(navigationItems[index].label);
-                  },
-                  footer: _buildAccountButton(session),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: _Sidebar(
+                        items: navigationItems,
+                        currentIndex: currentIndex,
+                        viewMode: viewMode,
+                        onSelected: (index) {
+                          _handleToPage(navigationItems[index].label);
+                        },
+                      ),
+                    ),
+                    if (_buildAccountButton(session) case final button?)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: button,
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -373,7 +388,7 @@ class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _closeAccountPanel,
-              child: ColoredBox(color: Colors.black.withValues(alpha: 0.2)),
+              child: ColoredBox(color: context.colorScheme.modalScrim),
             ),
           ),
           PositionedDirectional(
@@ -381,7 +396,7 @@ class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
             bottom: 0,
             start: sidebarWidth,
             width: panelWidth,
-            child: Material(
+            child: Surface(
               elevation: 3,
               child: V2boardAccountPanel(onClose: _closeAccountPanel),
             ),
@@ -399,29 +414,20 @@ class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
     final session = ref.watch(
       v2boardActionProvider.select((state) => state.session),
     );
-    return Scaffold(
-      key: _drawerKey,
-      drawer: isMobileView
-          ? Drawer(
-              child: Builder(
-                builder: (drawerContext) {
-                  return V2boardAccountPanel(
-                    onClose: () => Navigator.of(drawerContext).pop(),
-                  );
-                },
-              ),
+    return ScaffoldLeadingAction(
+      data: isMobileView
+          ? IconButtonData(
+              glyph: AppGlyphs.account,
+              onPressed: _openAccountSheet,
+              tooltip: context.appLocalizations.account,
             )
           : null,
-      body: CommonScaffoldDrawerProvider(
-        openDrawer: _openDrawer,
-        enabled: isMobileView,
-        child: _buildLayout(
-          child: widget.child,
-          viewMode: viewMode,
-          navigationItems: navigationState.navigationItems,
-          currentIndex: navigationState.currentIndex,
-          session: session,
-        ),
+      child: _buildLayout(
+        child: widget.child,
+        viewMode: viewMode,
+        navigationItems: navigationState.navigationItems,
+        currentIndex: navigationState.currentIndex,
+        session: session,
       ),
     );
   }

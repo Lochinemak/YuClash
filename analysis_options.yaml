@@ -2,7 +2,11 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - build/**
-    - lib/l10n/intl/**
+    - core/**
+    - services/**
+    - dist/**
+    - concord/**
+    - lib/l10n/**
     - lib/**/generated/**
     - plugins/**
     - android/**

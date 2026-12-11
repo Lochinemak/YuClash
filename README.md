@@ -43,7 +43,7 @@ Get the latest build from [GitHub Releases](https://github.com/Little-Orange-Lim
 
 | Platform | Packages | Notes |
 | --- | --- | --- |
-| Android | APK for `arm64-v8a`, `armeabi-v7a` and `x86_64` | Most phones use `arm64-v8a`. |
+| Android | APK for `arm64` (arm64-v8a), `armv7` (armeabi-v7a) and `amd64` (x86_64) | Most phones use `arm64`. |
 | Windows 10 and later | Installer (`.exe`) or portable `.zip`, for x64 and ARM64 | Pick ARM64 on Snapdragon and other ARM laptops. |
 | macOS 12 and later | DMG for Apple Silicon and Intel | Also on Homebrew. |
 | Linux | `.deb`, `.rpm` and AppImage, for x64 and ARM64 | See the tray note below. |
@@ -61,13 +61,8 @@ brew install --cask yuclash
 
 **Linux tray icon**
 
-The `.deb` package installs its own dependencies. With the AppImage or the `.rpm`, install the AyatanaAppIndicator
-library so the tray icon can show:
-
-```bash
-sudo apt-get install libayatana-appindicator3-1   # Debian and Ubuntu
-sudo dnf install libayatana-appindicator-gtk3     # Fedora
-```
+The tray icon is a StatusNotifierItem. KDE Plasma, XFCE and most panels show it as is; GNOME needs the
+AppIndicator and KStatusNotifierItem Support extension.
 
 **Unattended desktop**
 
@@ -100,7 +95,7 @@ adb shell am start -a com.yucloud.clash.action.TOGGLE
 
 ## Build from source
 
-You need [Flutter](https://docs.flutter.dev/get-started/install) 3.47 (release builds use 3.47.6),
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 (release builds use 3.50.0),
 [Go](https://go.dev/dl/) 1.27 and [Rust](https://rustup.rs/) installed through rustup. Each platform builds on its own
 host, except Android, which builds anywhere.
 
@@ -108,11 +103,11 @@ host, except Android, which builds anywhere.
 git clone --recursive https://github.com/Little-Orange-Limited/YuClash.git
 cd YuClash
 flutter pub get
-dart setup.dart android   # or windows, macos, linux
+dart run tool/package.dart android   # or windows, macos, linux
 ```
 
 Packages land in `dist/`. The Go core and the Rust libraries are compiled as part of the Flutter build. Set
-`V2BOARD_BASE_URL` to a service-code JSON map before running `dart setup.dart`; the build bakes it into the app.
+`V2BOARD_BASE_URL` to a service-code JSON map before running `tool/package.dart`; the build bakes it into the app.
 
 | Platform | Also needed |
 | --- | --- |
@@ -121,7 +116,7 @@ Packages land in `dist/`. The Go core and the Rust libraries are compiled as par
 | macOS | Xcode and Node.js. The script installs `appdmg` through npm. |
 | Linux | Debian or Ubuntu. The script installs the build packages with apt and downloads `appimagetool`. |
 
-Run `dart setup.dart --help` for the remaining options, such as `--targets` to build only some package formats.
+Run `dart run tool/package.dart --help` for the remaining options, such as `--targets` to build only some package formats or `--dry-run` to list the files a run would write.
 
 ## Support
 
