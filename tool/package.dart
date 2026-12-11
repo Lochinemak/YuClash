@@ -164,22 +164,34 @@ List<String> flutterBuildArguments(
   ];
 }
 
+/// The app compares a prerelease by its tag, since its version name is only
+/// `X.Y.Z`; see installedReleaseVersion in lib/common/app_update.dart.
+Map<String, String> buildDefines({
+  required String env,
+  String? tag,
+  String? v2boardBaseUrl,
+}) {
+  return {
+    ...createBuildEnvironment(env, v2boardBaseUrl: v2boardBaseUrl),
+    'RELEASE_TAG': ?tag,
+  };
+}
+
 List<Step> planBuild(
   PackageContext context, {
   required String env,
+  String? tag,
   required List<ReleaseArch> androidArches,
   required bool verbose,
 }) {
+  final defines = buildDefines(
+    env: env,
+    tag: tag,
+    v2boardBaseUrl: Platform.environment['V2BOARD_BASE_URL'],
+  );
   final steps = <Step>[
-    Task('write env.json with APP_ENV=$env', () async {
-      File(context.path('env.json')).writeAsStringSync(
-        jsonEncode(
-          createBuildEnvironment(
-            env,
-            v2boardBaseUrl: Platform.environment['V2BOARD_BASE_URL'],
-          ),
-        ),
-      );
+    Task('write env.json with ${jsonEncode(defines)}', () async {
+      File(context.path('env.json')).writeAsStringSync(jsonEncode(defines));
     }),
     Task('install the packaging tools ${context.os.name} is missing', () {
       return ensurePackagingTools(context.os, context.arch);
@@ -302,6 +314,7 @@ Future<int> _package(ArgResults results) async {
     ...planBuild(
       context,
       env: env,
+      tag: resolved.tag,
       androidArches: androidArches,
       verbose: verbose,
     ),
