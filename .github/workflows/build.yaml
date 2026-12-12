@@ -202,6 +202,10 @@ jobs:
         if: startsWith(matrix.os, 'windows')
         run: git config --global core.longpaths true
 
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
