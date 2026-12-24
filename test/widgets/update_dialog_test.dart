@@ -1,16 +1,17 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/release_asset.dart';
+import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/action.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/state.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -339,6 +340,174 @@ void main() {
 
       expect(container.read(updateDownloadStateProvider), isNull);
       expect(shows('Update failed'), isFalse);
+    });
+  });
+
+  group('installing an Android update', () {
+    const asset = 'YuClash-0.8.96-android-arm64.apk';
+    const channel = MethodChannel('$packageName/app');
+    late Directory home;
+    late App? Function() resolveInstaller;
+    late List<String> calls;
+    late bool allowed;
+    late bool settingsOpen;
+    late int status;
+    String? throwing;
+
+    setUp(() async {
+      home = await Directory.systemTemp.createTemp('update_permission');
+      await useAppPaths(home);
+      resolveInstaller = resolveApkInstaller;
+      resolveApkInstaller = App.new;
+      calls = [];
+      allowed = true;
+      settingsOpen = true;
+      status = 0;
+      throwing = null;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call.method);
+            if (call.method == throwing) {
+              throw PlatformException(code: 'PLATFORM_ERROR');
+            }
+            return switch (call.method) {
+              'canRequestPackageInstalls' => allowed,
+              'openInstallPermissionSettings' => settingsOpen,
+              'installPackage' => status,
+              _ => null,
+            };
+          });
+    });
+
+    tearDown(() async {
+      resolveApkInstaller = resolveInstaller;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      await home.delete(recursive: true);
+    });
+
+    Future<(ProviderContainer, UpdateReady)> downloaded(
+      WidgetTester tester,
+    ) async {
+      final container = await pumpApp(tester);
+      final file = File('${home.path}/update/$asset')
+        ..createSync(recursive: true)
+        ..writeAsBytesSync(utf8.encode('package'));
+      final ready = UpdateReady('v0.8.96', file.path);
+      container.read(updateDownloadStateProvider.notifier).value = ready;
+      return (container, ready);
+    }
+
+    Future<void> install(
+      WidgetTester tester,
+      ProviderContainer container,
+    ) async {
+      unawaited(container.read(commonActionProvider.notifier).installUpdate());
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> settleUntil(WidgetTester tester, bool Function() done) async {
+      for (var i = 0; i < 50 && !done(); i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    testWidgets('asks for install permission before opening a session', (
+      tester,
+    ) async {
+      allowed = false;
+      final (container, ready) = await downloaded(tester);
+      await install(tester, container);
+
+      expect(find.text('Permission needed'), findsOneWidget);
+      expect(calls, isNot(contains('installPackage')));
+      expect(calls, isNot(contains('openInstallPermissionSettings')));
+
+      await tester.tap(find.text('Open settings'));
+      await tester.pumpAndSettle();
+
+      expect(calls, contains('openInstallPermissionSettings'));
+      expect(calls, isNot(contains('installPackage')));
+      expect(container.read(updateDownloadStateProvider), same(ready));
+      expect(File(ready.path).existsSync(), isTrue);
+    });
+
+    testWidgets('a declined permission prompt keeps the download', (
+      tester,
+    ) async {
+      allowed = false;
+      final (container, ready) = await downloaded(tester);
+      await install(tester, container);
+
+      await tapCancel(tester);
+
+      expect(calls, isNot(contains('openInstallPermissionSettings')));
+      expect(calls, isNot(contains('installPackage')));
+      expect(container.read(updateDownloadStateProvider), same(ready));
+      expect(File(ready.path).existsSync(), isTrue);
+    });
+
+    testWidgets('settings that do not open show the update failure', (
+      tester,
+    ) async {
+      allowed = false;
+      settingsOpen = false;
+      final (container, ready) = await downloaded(tester);
+      await install(tester, container);
+
+      await tester.tap(find.text('Open settings'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Update failed'), findsOneWidget);
+      expect(container.read(updateDownloadStateProvider), same(ready));
+      expect(File(ready.path).existsSync(), isTrue);
+      await tapCancel(tester);
+    });
+
+    testWidgets('an aborted install keeps the download ready', (tester) async {
+      status = 3;
+      final (container, ready) = await downloaded(tester);
+      await install(tester, container);
+
+      expect(calls, contains('installPackage'));
+      expect(container.read(updateDownloadStateProvider), same(ready));
+      expect(File(ready.path).existsSync(), isTrue);
+      expect(find.text('Update failed'), findsNothing);
+    });
+
+    testWidgets('a failed install clears the download and reports it', (
+      tester,
+    ) async {
+      status = 1;
+      final (container, ready) = await downloaded(tester);
+      await install(tester, container);
+      await settleUntil(
+        tester,
+        () => find.text('Update failed').evaluate().isNotEmpty,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Update failed'), findsOneWidget);
+      expect(container.read(updateDownloadStateProvider), isNull);
+      expect(File(ready.path).existsSync(), isFalse);
+      await tapCancel(tester);
+    });
+
+    testWidgets('a permission query error keeps the download and reports it', (
+      tester,
+    ) async {
+      throwing = 'canRequestPackageInstalls';
+      final (container, ready) = await downloaded(tester);
+      await install(tester, container);
+
+      expect(find.text('Update failed'), findsOneWidget);
+      expect(calls, isNot(contains('installPackage')));
+      expect(container.read(updateDownloadStateProvider), same(ready));
+      expect(File(ready.path).existsSync(), isTrue);
+      await tapCancel(tester);
     });
   });
 

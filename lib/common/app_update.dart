@@ -59,6 +59,11 @@ SelfUpdateAsset? get selfUpdateAsset => resolveSelfUpdateAsset();
 @visibleForTesting
 Future<bool> Function(Uri uri) launchReleasePage = launchUrl;
 
+@visibleForTesting
+App? Function() resolveApkInstaller = () => app;
+
+App? get apkInstaller => resolveApkInstaller();
+
 const appReleaseLine = ReleaseLine.dev;
 
 const _builtReleaseTag = String.fromEnvironment('RELEASE_TAG');

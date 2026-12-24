@@ -288,16 +288,8 @@ class CommonAction extends _$CommonAction {
   Future<void> installUpdate() async {
     final download = ref.read(updateDownloadStateProvider);
     if (download is! UpdateReady) return;
-    if (system.isAndroid) {
-      ref.read(updateDownloadStateProvider.notifier).value = null;
-      final status = await app?.installPackage(download.path);
-      await clearUpdateDownloads();
-      if (status != null && packageInstallFailed(status)) {
-        await _showUpdateFailure(
-          download.tag,
-          currentAppLocalizations.updateInstallFailed,
-        );
-      }
+    if (apkInstaller case final android?) {
+      await _installApk(android, download);
       return;
     }
     if (macosAppUpdate case final macos?) {
@@ -313,6 +305,55 @@ class CommonAction extends _$CommonAction {
         currentAppLocalizations.updateInstallFailed,
       );
     }
+  }
+
+  Future<void> _installApk(App android, UpdateReady download) async {
+    if (!await _mayInstallApk(android, download.tag)) return;
+    var failed = false;
+    try {
+      final status = await android.installPackage(download.path);
+      if (packageInstallAborted(status)) return;
+      failed = status != null && packageInstallFailed(status);
+    } catch (error) {
+      commonPrint.log(
+        'Update install failed: ${compactError(error)}',
+        logLevel: LogLevel.warning,
+      );
+      failed = true;
+    }
+    ref.read(updateDownloadStateProvider.notifier).value = null;
+    await clearUpdateDownloads();
+    if (failed) {
+      await _showUpdateFailure(
+        download.tag,
+        currentAppLocalizations.updateInstallFailed,
+      );
+    }
+  }
+
+  Future<bool> _mayInstallApk(App android, String tag) async {
+    try {
+      if (await android.canRequestPackageInstalls()) return true;
+      final open = await dialogs.showMessage(
+        title: currentAppLocalizations.updateInstallPermissionRequired,
+        message: TextSpan(
+          text: currentAppLocalizations.updateInstallPermissionDesc,
+        ),
+        confirmText: currentAppLocalizations.openSettings,
+      );
+      if (open != true || await android.openInstallPermissionSettings()) {
+        return false;
+      }
+    } catch (error) {
+      commonPrint.log(
+        'Update install failed: ${compactError(error)}',
+        logLevel: LogLevel.warning,
+      );
+    }
+    unawaited(
+      _showUpdateFailure(tag, currentAppLocalizations.updateInstallFailed),
+    );
+    return false;
   }
 
   Future<void> _installMacosUpdate(
