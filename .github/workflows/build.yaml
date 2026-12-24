@@ -120,7 +120,7 @@ jobs:
             os: windows-2022
             flutter-channel: master
           - platform: macos
-            os: macos-15-intel
+            os: yuclash-macos
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -164,7 +164,10 @@ jobs:
       - name: Setup Xcode
         if: matrix.platform == 'macos'
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app || sudo xcode-select -s /Applications/Xcode_26.2.app
+          if [ "${{ runner.environment }}" != "self-hosted" ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app || sudo xcode-select -s /Applications/Xcode_26.2.app
+          fi
+          xcode-select -p
           xcodebuild -version
 
       # BoringSSL's x86_64 assembly needs NASM; arm64 assembles with clang-cl.
@@ -420,10 +423,10 @@ jobs:
             os: ubuntu-22.04
             arch: amd64
           - platform: macos
-            os: macos-15-intel
+            os: yuclash-macos
             arch: amd64
           - platform: macos
-            os: macos-15-intel
+            os: yuclash-macos
             arch: arm64
           - platform: windows
             os: windows-11-arm
@@ -488,7 +491,10 @@ jobs:
       - name: Setup Xcode
         if: startsWith(matrix.platform,'macos')
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app || sudo xcode-select -s /Applications/Xcode_26.2.app
+          if [ "${{ runner.environment }}" != "self-hosted" ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app || sudo xcode-select -s /Applications/Xcode_26.2.app
+          fi
+          xcode-select -p
           xcodebuild -version
 
       - name: Setup NDK
