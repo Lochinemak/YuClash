@@ -46,7 +46,7 @@ Read these only when the task touches their area:
   kill a YuClash instance by name; the user's own instance is not yours to close. See
   [.agents/rules.md](.agents/rules.md).
 - Use `flutter test`, not `dart test`, because models pull in Flutter types.
-- Use a Flutter that matches CI's `FLUTTER_VERSION` in `.github/workflows/build.yaml` (currently 3.50.0). There is no
+- Use a Flutter that matches CI's `FLUTTER_VERSION` in `.github/workflows/build.yaml` (currently 3.50.3). There is no
   `.fvmrc`; an older SDK cannot even resolve this project's dependencies.
 - After every Android release build, preserve the R8 mapping that covers app and bundled `service` code by copying
   `build/app/outputs/mapping/release/mapping.txt` beside the release artifact as `app-release-mapping.txt`.

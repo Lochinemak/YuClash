@@ -4,14 +4,20 @@ YuClash is a multi-platform proxy client based on FlClash and ClashMeta (mihomo)
 
 ## Version Notes
 
-- Flutter stays on the 3.50.x line. Release CI pins 3.50.1 and is the source
+- Flutter stays on the 3.50.x line. Release CI pins 3.50.3 and is the source
   of truth for release builds; `.fvmrc` and local SDKs may sit on another 3.50
-  patch. The pin never goes below 3.50.1: 3.50.0's Linux engine draws the window
-  shifted by half its size on drivers without `glBlitFramebuffer`, all NVIDIA
-  ones included ([flutter/flutter#195885](https://github.com/flutter/flutter/issues/195885)),
-  which `test/tool/flutter_pin_test.dart` guards. `pubspec.yaml` requires Flutter 3.50.0, because the app imports
-  `ScrollCacheExtent` through `package:flutter/widgets.dart`, which re-exports it
-  only from 3.50.
+  patch. The pin never goes below 3.50.3, which `test/tool/flutter_pin_test.dart`
+  guards: before 3.50.3, Impeller on OpenGL ES can crash an Android app that
+  calls `toImageSync` while it returns to the foreground, as the theme cross-fade
+  does ([flutter/flutter#197137](https://github.com/flutter/flutter/issues/197137));
+  3.50.0's Linux engine draws the window shifted by half its size on drivers
+  without `glBlitFramebuffer`, all NVIDIA ones included
+  ([flutter/flutter#195885](https://github.com/flutter/flutter/issues/195885));
+  and Dart 3.14.0 in 3.50.0 and 3.50.1 fails AOT compilation of
+  `_SetupConfigApplier.apply` with `linearscan.cc: 3013: error: unreachable code`,
+  so a release build on them never finishes. `pubspec.yaml` requires Flutter 3.50.0,
+  because the app imports `ScrollCacheExtent` through `package:flutter/widgets.dart`,
+  which re-exports it only from 3.50.
 - Before moving the pin, walk `flutter-upgrade.md`: it lists the workarounds tied to
   the current SDK, such as Impeller disabled on the Intel macOS release build.
 - The Dart SDK lower bound in `pubspec.yaml` sets the package language
