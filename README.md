@@ -4,7 +4,7 @@
 
 # YuClash
 
-A multi-platform proxy client based on ClashMeta. Simple to use, open source and ad-free.
+A multi-platform proxy client based on the Concord core. Simple to use, open source and ad-free.
 
 **English** · [简体中文](README_zh_CN.md)
 
@@ -26,12 +26,13 @@ A multi-platform proxy client based on ClashMeta. Simple to use, open source and
 ## Features
 
 - **One app for Android, Windows, macOS and Linux**, with x64 and ARM64 builds on the desktop.
-- **mihomo (Clash.Meta) core** with rule routing, proxy groups, latency tests, system proxy and TUN mode.
+- **Concord core** with rule routing, proxy groups, latency tests, system proxy and TUN mode.
 - **Profiles** from a subscription link or a file, with a built-in editor, override scripts, and custom rules,
   proxies and proxy groups.
 - **Live views** of connections, requests, DNS queries and logs.
 - **Material You design with Apple-style interaction**: dynamic color, light and dark themes, continuous corners,
-  sheets that snap between heights, and layouts that adapt from phones to desktops.
+  sheets that snap between heights, and layouts that adapt from phones to desktops, built on the
+  [prism_ui](https://github.com/chen08209/prism_ui) component library.
 - **Backup and restore** through WebDAV or a local file.
 - **Platform touches**: a Quick Settings tile, per-app proxy and Android TV support on Android; a tray menu and
   global hotkeys on the desktop.

@@ -1,6 +1,6 @@
 # Flutter Upgrade Checklist
 
-Read this before changing `FLUTTER_VERSION` in `.github/workflows/build.yaml` or `.fvmrc`. Each entry is a
+Read this before changing `FLUTTER_VERSION` in `.github/workflows/build.yaml`. Each entry is a
 workaround tied to a Flutter bug: what it does, where it lives, and what has to be true before it can go. Remove an
 entry together with its workaround; add one whenever a new workaround is pinned to the SDK.
 
@@ -22,7 +22,7 @@ be checked against the new SDK with a plain `diff` of that file between the two 
   thread waits inside the engine under the first `order` of `MainFlutterWindow` (`viewWillAppear`) while Metal's
   compiler service builds Impeller's shaders and never answers; no Core starts and no crash report is written.
   `FLTEnableImpeller` set to false in the bundle's `Info.plist` brings it up. Apple Silicon is not affected.
-- **Workaround:** the release job for `macos-15-intel` (`arch: amd64`) runs
+- **Workaround:** the release job for the Intel package (`platform: macos`, `arch: amd64`) runs
   `plutil -replace FLTEnableImpeller -bool NO macos/Runner/Info.plist` before `tool/package.dart`, so only the Intel
   DMG renders with Skia. The checked-in `Info.plist` does not set the key, so local builds and the arm64 DMG keep
   Impeller. The macOS embedder reads the key at launch in `FlutterDartProject.mm` (`enableImpeller`), release builds
@@ -47,7 +47,7 @@ be checked against the new SDK with a plain `diff` of that file between the two 
 - **Fix upstream:** [flutter/flutter#192522](https://github.com/flutter/flutter/pull/192522), still open; 3.50.3
   ships the same `FlutterSurfaceManager.mm` as 3.47.9, whose `removeSurfaceForSize:` compares only the first cached
   surface's size.
-- **Workaround:** `plugins/rust_api/rust/src/window/macos/back_buffer.rs`, installed from the window module's
+- **Workaround:** `plugins/native/rust/src/window/macos/back_buffer.rs`, installed from the window module's
   `ensureInitialized`, replaces
   `-[FlutterBackBufferCache removeSurfaceForSize:]` at runtime and answers nil when the cached surface is not the
   requested size, so the engine allocates a new one. It does nothing if the engine no longer has that class or
@@ -59,7 +59,7 @@ be checked against the new SDK with a plain `diff` of that file between the two 
 ## Windows view visibility forwarded by the runner
 
 - **Bug:** the Windows embedder's `WindowsLifecycleManager` counts the Flutter view as a window of its own and keeps
-  it visible until the view is sized to zero. Hiding the top-level window never resizes the view, and rust_api's
+  it visible until the view is sized to zero. Hiding the top-level window never resizes the view, and `native`'s
   window module keeps it sized while minimized, so the app was never told `hidden`: animations kept rendering in the tray
   and `appVisibleProvider` stayed true.
 - **Workaround:** `FlutterWindow::MessageHandler` in `windows/runner/flutter_window.cpp` hands the top-level
@@ -76,9 +76,9 @@ be checked against the new SDK with a plain `diff` of that file between the two 
   `NSApp.windows` is visible, and the tray's `NSStatusBarWindow` always is. Activating the app while its window was
   minimized or hidden, such as Cmd-Tab back to a minimized window, reported `resumed`, and the next deactivation
   `inactive`, so frames ran until the window was shown again.
-- **Workaround:** rust_api's window module observes will-become-active and will-resign-active and, once the engine
+- **Workaround:** `native`'s window module observes will-become-active and will-resign-active and, once the engine
   has answered, has `AppLifecycleState.hidden` sent on `flutter/lifecycle` while its window is not visible
-  (`applicationActivityChanged:` in `plugins/rust_api/rust/src/window/macos/mod.rs`). A window brought back without another activation change
+  (`applicationActivityChanged:` in `plugins/native/rust/src/window/macos/mod.rs`). A window brought back without another activation change
   would then wait on an occlusion notification macOS does not always post, keeping its last frame, so `show` and a
   deminiaturize hand the state back (`became_visible`).
 - **Remove when:** the engine ignores status item windows on activation; 3.50.3's `handleWillBecomeActive` still
@@ -91,7 +91,7 @@ be checked against the new SDK with a plain `diff` of that file between the two 
 - **Bug:** the Linux engine reports `hidden` for `GDK_WINDOW_STATE_ICONIFIED`, but xdg-shell has no minimized state,
   so GTK 3 never sets it on Wayland. A minimized window reported only its focus loss, as `inactive`, and kept
   rendering at the display rate (GNOME 46).
-- **Workaround:** rust_api's Linux window module records the time of `minimize`, and a focus loss within 500 ms of it sends
+- **Workaround:** `native`'s Linux window module records the time of `minimize`, and a focus loss within 500 ms of it sends
   `AppLifecycleState.hidden`. Its `window-state-event` handler is connected after the engine's, so that message
   follows the engine's `inactive`; the compositor focuses the window when it restores it, which the engine reports as
   `resumed`. A minimize the compositor starts itself (Super+H, the dock) is not covered.
@@ -106,8 +106,8 @@ be checked against the new SDK with a plain `diff` of that file between the two 
   `map` and `size_allocate` handlers, but `map` runs before GDK has made the surface, so a window shown again at the
   size it had gets no subsurface: the view paints its background and nothing else until the window is resized.
   Hiding to the tray and showing again left the window black (3.50.0, GNOME 46 Wayland).
-- **Workaround:** the `map-event` handler of rust_api's Linux window module (`on_map_event` in
-  `plugins/rust_api/rust/src/window/linux.rs`), which runs once the surface exists, queues a resize of every widget
+- **Workaround:** the `map-event` handler of `native`'s Linux window module (`on_map_event` in
+  `plugins/native/rust/src/window/linux.rs`), which runs once the surface exists, queues a resize of every widget
   under the Flutter view, so the renderer is allocated again even at an unchanged size.
 - **Remove when:** `fl_view_renderer_subsurface.cc` finds the new parent surface without an allocation. 3.50.2
   rewrote that file to present without waiting on GTK, but as of 3.50.3 a realized window that is shown again still looks for
@@ -122,9 +122,9 @@ be checked against the new SDK with a plain `diff` of that file between the two 
 - **Workaround:** `_LiquidGlassHostLayer._snapshot` sets each slot's transform inside a `save` of its own, and each
   band's offset, restored before the layer is.
 - **Remove when:** a test fails on an SDK that has the bug and passes on the new one without the `save`s. The
-  frosted-pane case of `test/widgets/liquid_glass_host_test.dart` cannot decide it: under
-  `flutter test --enable-impeller` it passes without the band offset's `save` on both 3.47.9 and 3.50.0. The slot's
-  `save` also scopes its `clipRect`, so it stays whatever the engine does.
+  frosted-pane case of `plugins/prism_ui/test/widgets/liquid_glass_host_test.dart` cannot decide it:
+  under `flutter test --enable-impeller` it passes without the band offset's `save` on both 3.47.9 and
+  3.50.0. The slot's `save` also scopes its `clipRect`, so it stays whatever the engine does.
 
 ## Removed before their check ran
 

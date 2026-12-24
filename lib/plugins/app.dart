@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:dio/dio.dart' show CancelToken, ProgressCallback;
+import 'package:fl_clash/common/boot_guard.dart';
 import 'package:fl_clash/common/boot_record.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
@@ -11,7 +12,7 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/plugins/app_icon.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
-import 'package:rust_api/rust_api.dart' show NetworkState;
+import 'package:native/native.dart' show NetworkState;
 
 const _platformProbeTimeout = Duration(seconds: 2);
 
@@ -81,6 +82,20 @@ class App extends AppIconSource {
     );
   }
 
+  /// The name the user gave the device, when there is one, then its model.
+  Future<List<String>> getDeviceNames() async {
+    try {
+      return await methodChannel.invokeListMethod<String>('getDeviceNames') ??
+          const [];
+    } catch (error) {
+      commonPrint.log(
+        'Failed to read the device name: ${compactError(error)}',
+        logLevel: LogLevel.warning,
+      );
+      return const [];
+    }
+  }
+
   Future<bool?> moveTaskToBack() async {
     return methodChannel.invokeMethod<bool>('moveTaskToBack');
   }
@@ -132,6 +147,9 @@ class App extends AppIconSource {
   Future<String?> loadIconFile(String id) =>
       methodChannel.invokeMethod<String>('getPackageIcon', {'packageName': id});
 
+  Future<String?> getPackageLabel(String packageName) => methodChannel
+      .invokeMethod<String>('getPackageLabel', {'packageName': packageName});
+
   Future<bool?> tip(String? message) async {
     return methodChannel.invokeMethod<bool>('tip', {'message': '$message'});
   }
@@ -149,6 +167,15 @@ class App extends AppIconSource {
       'value': value,
     });
   }
+
+  Future<bool> isBootRestoreEnabled() async =>
+      await methodChannel.invokeMethod<bool>('isBootRestoreEnabled') ?? false;
+
+  Future<bool> setBootRestore(bool enabled) async =>
+      await methodChannel.invokeMethod<bool>('setBootRestore', {
+        'enabled': enabled,
+      }) ??
+      false;
 
   Future<void> extractAsset(String asset, String path) async {
     await methodChannel.invokeMethod<bool>('extractAsset', {
@@ -318,3 +345,11 @@ List<String> _parsePackageNames(String raw) {
 }
 
 final app = system.isAndroid ? App() : null;
+
+final bootGuard = BootGuard(readExitInfo: () async => app?.getLastExitInfo());
+
+// Android's host name is "localhost".
+Future<List<String>> readDeviceNames() async =>
+    await app?.getDeviceNames() ?? hostDeviceNames(Platform.localHostname);
+
+List<String> hostDeviceNames(String hostName) => [hostName.split('.').first];
