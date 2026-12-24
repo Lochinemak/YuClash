@@ -488,6 +488,12 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
+      - name: Setup Node
+        if: startsWith(matrix.platform,'macos')
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Setup Xcode
         if: startsWith(matrix.platform,'macos')
         run: |
