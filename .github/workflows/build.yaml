@@ -127,6 +127,21 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup Rust
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.100.0 --no-modify-path
+          fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup toolchain install 1.100.0 --profile minimal
+          rustup toolchain install 1.99.0 --profile minimal
+          rustup target add --toolchain 1.100.0 aarch64-apple-darwin x86_64-apple-darwin
+          rustup target add --toolchain 1.99.0 aarch64-apple-darwin x86_64-apple-darwin
+          rustc --version
+          cargo --version
+
       - &fetch-ca
         name: Fetch CA certificates
         shell: bash
@@ -451,6 +466,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      - name: Setup Rust
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.100.0 --no-modify-path
+          fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup toolchain install 1.100.0 --profile minimal
+          rustup toolchain install 1.99.0 --profile minimal
+          rustup target add --toolchain 1.100.0 aarch64-apple-darwin x86_64-apple-darwin
+          rustup target add --toolchain 1.99.0 aarch64-apple-darwin x86_64-apple-darwin
+          rustc --version
+          cargo --version
 
       - name: Setup Android Signing
         if: startsWith(matrix.platform,'android')
