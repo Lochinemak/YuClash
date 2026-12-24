@@ -643,7 +643,7 @@ Subjects follow Conventional Commits and are enforced by the `commit-msg` hook i
   Identifiers and acronyms keep their own casing, as in `fix(ui): AppBar text is truncated`.
 - `Merge`/`Revert` subjects and `fixup!`/`squash!` commits are exempt.
 - `Co-authored-by` trailers crediting a coding agent are allowed here. Upstream forbids them and its
-  the upstream commit-msg check rejects the known agent identities; this fork dropped that check deliberately, so do not
+  commit-msg hook rejects the known agent identities; this fork dropped that check deliberately, so do not
   reintroduce it from an upstream sync.
 
 Write what the change does, not that something changed: `perf(views): stop redoing per-frame work in build`, not

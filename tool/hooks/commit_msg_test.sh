@@ -153,7 +153,6 @@ if grep -Fiq -e "$marker" "$temp_dir/err" "$temp_dir/out"; then
   echo 'FAIL: a hook diagnostic echoed the module mark' >&2
   failures=$((failures + 1))
 fi
-expect_fail 'private agent trailer' 'coding agent' "$subject" '' "Co-authored-by: Devin $private"
 expect_fail 'private breaking subject' 'BREAKING CHANGE' "feat!: update $private"
 expect_stderr 'private fallback' 'Changelog:' "fix: update $private"
 
