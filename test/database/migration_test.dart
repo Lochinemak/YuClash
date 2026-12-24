@@ -282,7 +282,6 @@ void main() {
         expect(moved.primaryColor, 0xFFFF8D28);
         expect(moved.primaryColors, [
           defaultPrimaryColor,
-          0xFF007AFF,
           0xFFCB30E0,
           0xFFFF8D28,
           0xFF123456,
@@ -329,11 +328,7 @@ void main() {
 
         final own = await upgrade(5, colors: const [0xFF007AFF, 0xFF123456]);
         expect(own.primaryColor, 0xFF007AFF);
-        expect(own.primaryColors, [
-          defaultPrimaryColor,
-          0xFF007AFF,
-          0xFF123456,
-        ]);
+        expect(own.primaryColors, [defaultPrimaryColor, 0xFF123456]);
 
         final system = await upgrade(5, color: null);
         expect(system.primaryColor, isNull);
@@ -358,11 +353,7 @@ void main() {
 
         final followed = await upgrade(7, 0xFFF04D13);
         expect(followed.primaryColor, defaultPrimaryColor);
-        expect(followed.primaryColors, [
-          defaultPrimaryColor,
-          0xFF007AFF,
-          0xFF123456,
-        ]);
+        expect(followed.primaryColors, [defaultPrimaryColor, 0xFF123456]);
         expect((await upgrade(7, 0xFF123456)).primaryColor, 0xFF123456);
         expect((await upgrade(7, null)).primaryColor, isNull);
         expect((await upgrade(8, 0xFFF04D13)).primaryColor, 0xFFF04D13);
@@ -394,7 +385,7 @@ void main() {
             0xFF007AFF,
           ]);
           expect(theme.primaryColor, 0xFF007AFF);
-          expect(theme.primaryColors, [defaultPrimaryColor, 0xFF007AFF]);
+          expect(theme.primaryColors, [defaultPrimaryColor]);
         });
 
         test('gives way to the default when picked', () async {
@@ -403,7 +394,7 @@ void main() {
             0xFFFF383C,
           ]);
           expect(theme.primaryColor, defaultPrimaryColor);
-          expect(theme.primaryColors, [defaultPrimaryColor, 0xFF007AFF]);
+          expect(theme.primaryColors, [defaultPrimaryColor]);
         });
 
         test('leaves a theme without it alone, as does a later '

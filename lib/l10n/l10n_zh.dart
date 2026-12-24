@@ -2415,7 +2415,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inputProxyGroupName => '输入策略组名称';
 
   @override
-  String get helperCorruptTip => 'Helper 服务不可用，无法启用 TUN 模式，请重新安装 YuClash。';
+  String get helperCorruptTip => 'Helper 服务不可用，无法启用 TUN 模式，请重新安装 FlClash。';
 
   @override
   String get helperInsecureDirTip =>
@@ -4358,10 +4358,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mitmSkipProxies => '模块不能修改节点和策略组';
 
   @override
-  String get mitmSkipAppOnly => '这是原 App 独有的功能，YuClash 没有对应项';
+  String get mitmSkipAppOnly => '这是原 App 独有的功能，FlClash 没有对应项';
 
   @override
-  String get mitmSkipReflect => 'YuClash 不能把数据包原路弹回';
+  String get mitmSkipReflect => 'FlClash 不能把数据包原路弹回';
 
   @override
   String get mitmSkipSkipVerifyAll => '不会对全部主机关闭证书校验';
@@ -5125,4 +5125,176 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '未生成';
+
+  @override
+  String get safeMode => '安全模式';
+
+  @override
+  String safeModeAppTitle(Object appName) {
+    return '$appName（安全模式）';
+  }
+
+  @override
+  String get localNetworkDeniedTip => '本地网络权限被拒绝：已改用 gvisor 栈，局域网无法访问。';
+
+  @override
+  String get geodataLoader => 'Geo低内存模式';
+
+  @override
+  String get ruleSetMixedTip => '规则集同时包含域名和 IP 段，无法判断类型';
+
+  @override
+  String get stackMode => '栈模式';
+
+  @override
+  String get memoryCoreHeapInuse => '堆内存使用中';
+
+  @override
+  String get memoryCoreHeapIdle => '堆内存空闲';
+
+  @override
+  String get memoryCoreStack => '协程栈';
+
+  @override
+  String get memoryCoreRuntime => '运行时开销';
+
+  @override
+  String get memoryAppResident => '常驻内存';
+
+  @override
+  String get memoryAppShared => '应用及共享';
+
+  @override
+  String get memoryEstimateSharedDesc =>
+      '内核与应用运行在同一进程，内核部分按运行时统计估算，其余计入应用及共享内存。';
+
+  @override
+  String get advancedConfig => '进阶配置';
+
+  @override
+  String get sourceIp => '源IP';
+
+  @override
+  String get restartCoreTip => '您确定要重启核心吗？';
+
+  @override
+  String get forceRestartCoreTip => '您确定要强制重启核心吗？';
+
+  @override
+  String get customResources => '自定义';
+
+  @override
+  String get ipQualityLevel => '等级';
+
+  @override
+  String get ipFlags => '命中标记';
+
+  @override
+  String get ipQualitySource => '采用来源';
+
+  @override
+  String get congestionControllerDesc => 'TCP 拥塞控制仅在 mips 栈生效。';
+
+  @override
+  String get allowedIps => '允许的 IP';
+
+  @override
+  String get ipQualityShort => '质量';
+
+  @override
+  String get totalDownload => '下载总量';
+
+  @override
+  String get totalUpload => '上传总量';
+
+  @override
+  String get editDashboard => '编辑仪表盘';
+
+  @override
+  String customImportDroppedSubRules(num count, Object label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '自定义配置不支持子规则，已丢弃 $label 条 SUB-RULE 规则',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mitmExitModules(Object modules) {
+    return '来自模块：$modules';
+  }
+
+  @override
+  String get mitmSkipHttpRulePolicy =>
+      'URL-REGEX 和 USER-AGENT 规则只能用 REJECT 类策略';
+
+  @override
+  String get mitmSkipConditional => '不支持条件重写';
+
+  @override
+  String get mitmSkipNotDownloaded => '其文件尚未下载';
+
+  @override
+  String get batchLineInputTip => '每行一项';
+
+  @override
+  String get subscriptionPlan => '订阅套餐';
+
+  @override
+  String get expiration => '到期时间';
+
+  @override
+  String get deviceUsage => '设备数量限制';
+
+  @override
+  String get v2boardAccount => 'V2Board 账号';
+
+  @override
+  String get serviceCode => '服务代码';
+
+  @override
+  String get email => '邮箱';
+
+  @override
+  String get emailTip => '请输入有效的邮箱地址';
+
+  @override
+  String get login => '登录';
+
+  @override
+  String get logout => '退出登录';
+
+  @override
+  String get customSetup => '自定义';
+
+  @override
+  String get customSetupHint => '跳过登录，自行添加订阅';
+
+  @override
+  String get hide => '隐藏';
+
+  @override
+  String get refreshSubscription => '刷新订阅';
+
+  @override
+  String get subscriptionUpdated => '订阅已更新';
+
+  @override
+  String get invalidV2boardServerConfiguration => '服务配置暂不可用';
+
+  @override
+  String get invalidV2boardServerCode => '请输入有效的服务代码';
+
+  @override
+  String get invalidV2boardSubscriptionUrl => 'V2Board 返回了无效的订阅链接';
+
+  @override
+  String get invalidV2boardResponse => 'V2Board 服务器返回了无效响应';
+
+  @override
+  String get missingV2boardSubscriptionUrl => 'V2Board 账号未提供订阅链接';
+
+  @override
+  String get networkException => '网络异常，请检查连接后重试';
 }

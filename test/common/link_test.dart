@@ -69,7 +69,7 @@ void main() {
         'clash://install-config?url=${Uri.encodeQueryComponent(share)}',
       );
       await emit(
-        'flclash://install-config?url=${Uri.encodeQueryComponent('vless://uuid@example.com:443#v')}',
+        'yuclash://install-config?url=${Uri.encodeQueryComponent('vless://uuid@example.com:443#v')}',
       );
 
       expect(received, [share, 'vless://uuid@example.com:443#v']);
@@ -81,15 +81,15 @@ void main() {
     () async {
       await listen();
 
-      await emit('flclash://install-config?url=file:///etc/passwd');
+      await emit('yuclash://install-config?url=file:///etc/passwd');
       await emit(
-        'flclash://install-config?url=https://example.com/a.yaml%0Aevil',
+        'yuclash://install-config?url=https://example.com/a.yaml%0Aevil',
       );
       await emit(
-        'flclash://install-config?url=${Uri.encodeQueryComponent('ss://abc@1.2.3.4:443\x07#bad')}',
+        'yuclash://install-config?url=${Uri.encodeQueryComponent('ss://abc@1.2.3.4:443\x07#bad')}',
       );
       await emit(
-        'flclash://install-config?url=${Uri.encodeQueryComponent('vless://a@b:443#\u202Ertl')}',
+        'yuclash://install-config?url=${Uri.encodeQueryComponent('vless://a@b:443#\u202Ertl')}',
       );
 
       expect(received, isEmpty);

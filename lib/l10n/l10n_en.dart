@@ -2536,7 +2536,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Helper service unavailable; TUN mode cannot be enabled. Reinstall YuClash to restore it.';
+      'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash to restore it.';
 
   @override
   String get helperInsecureDirTip =>
@@ -4596,11 +4596,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'A feature of the app this was written for that YuClash does not have';
+      'A feature of the app this was written for that FlClash does not have';
 
   @override
   String get mitmSkipReflect =>
-      'YuClash cannot send packets back to their sender';
+      'FlClash cannot send packets back to their sender';
 
   @override
   String get mitmSkipSkipVerifyAll =>
@@ -5418,4 +5418,188 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Not generated';
+
+  @override
+  String get safeMode => 'Safe mode';
+
+  @override
+  String safeModeAppTitle(Object appName) {
+    return '$appName (Safe mode)';
+  }
+
+  @override
+  String get localNetworkDeniedTip =>
+      'Local network permission denied: using the gvisor stack, LAN is unreachable.';
+
+  @override
+  String get geodataLoader => 'Geo low-memory mode';
+
+  @override
+  String get ruleSetMixedTip =>
+      'The rule set mixes domains and IP ranges, so its type cannot be told';
+
+  @override
+  String get stackMode => 'Stack mode';
+
+  @override
+  String get memoryCoreHeapInuse => 'Heap in use';
+
+  @override
+  String get memoryCoreHeapIdle => 'Heap idle';
+
+  @override
+  String get memoryCoreStack => 'Goroutine stacks';
+
+  @override
+  String get memoryCoreRuntime => 'Runtime overhead';
+
+  @override
+  String get memoryAppResident => 'Resident memory';
+
+  @override
+  String get memoryAppShared => 'App & shared';
+
+  @override
+  String get memoryEstimateSharedDesc =>
+      'The Core runs inside the app process. Its share is estimated from runtime stats, and the rest counts as app and shared memory.';
+
+  @override
+  String get advancedConfig => 'Advanced configuration';
+
+  @override
+  String get sourceIp => 'Source IP';
+
+  @override
+  String get restartCoreTip => 'Are you sure you want to restart the core?';
+
+  @override
+  String get forceRestartCoreTip =>
+      'Are you sure you want to force restart the core?';
+
+  @override
+  String get customResources => 'Custom';
+
+  @override
+  String get ipQualityLevel => 'Level';
+
+  @override
+  String get ipFlags => 'Flags';
+
+  @override
+  String get ipQualitySource => 'Answered by';
+
+  @override
+  String get congestionControllerDesc =>
+      'TCP congestion control works only with the mips stack.';
+
+  @override
+  String get allowedIps => 'Allowed IPs';
+
+  @override
+  String get ipQualityShort => 'Quality';
+
+  @override
+  String get totalDownload => 'Downloaded';
+
+  @override
+  String get totalUpload => 'Uploaded';
+
+  @override
+  String get editDashboard => 'Edit dashboard';
+
+  @override
+  String customImportDroppedSubRules(num count, Object label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$label SUB-RULE rules were dropped, since custom profiles do not support sub-rules',
+      one:
+          '1 SUB-RULE rule was dropped, since custom profiles do not support sub-rules',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mitmExitModules(Object modules) {
+    return 'From modules: $modules';
+  }
+
+  @override
+  String get mitmSkipHttpRulePolicy =>
+      'URL-REGEX and USER-AGENT rules only take a REJECT policy';
+
+  @override
+  String get mitmSkipConditional => 'Conditional rewrites are not supported';
+
+  @override
+  String get mitmSkipNotDownloaded => 'Its file has not been downloaded';
+
+  @override
+  String get batchLineInputTip => 'One item per line';
+
+  @override
+  String get subscriptionPlan => 'Subscription plan';
+
+  @override
+  String get expiration => 'Expiration';
+
+  @override
+  String get deviceUsage => 'Device limit';
+
+  @override
+  String get v2boardAccount => 'V2Board account';
+
+  @override
+  String get serviceCode => 'Service code';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get emailTip => 'Enter a valid email address';
+
+  @override
+  String get login => 'Sign in';
+
+  @override
+  String get logout => 'Sign out';
+
+  @override
+  String get customSetup => 'Custom';
+
+  @override
+  String get customSetupHint => 'Skip sign-in and add a subscription yourself';
+
+  @override
+  String get hide => 'Hide';
+
+  @override
+  String get refreshSubscription => 'Refresh subscription';
+
+  @override
+  String get subscriptionUpdated => 'Subscription updated';
+
+  @override
+  String get invalidV2boardServerConfiguration =>
+      'Service configuration is unavailable';
+
+  @override
+  String get invalidV2boardServerCode => 'Enter a valid service code';
+
+  @override
+  String get invalidV2boardSubscriptionUrl =>
+      'V2Board returned an invalid subscription URL';
+
+  @override
+  String get invalidV2boardResponse =>
+      'The V2Board server returned an invalid response';
+
+  @override
+  String get missingV2boardSubscriptionUrl =>
+      'The V2Board account has no subscription URL';
+
+  @override
+  String get networkException =>
+      'Network error, please check your connection and try again';
 }

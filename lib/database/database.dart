@@ -23,6 +23,7 @@ part 'mitm_modules.dart';
 part 'profiles.dart';
 part 'rules.dart';
 part 'scripts.dart';
+part 'service_codes.dart';
 part 'table_ext.dart';
 
 @DriftDatabase(
@@ -72,7 +73,7 @@ class Database extends _$Database {
   static Future<String> _appDatabasePath() => appPath.databasePath;
 
   @override
-  int get schemaVersion => 27;
+  int get schemaVersion => 28;
 
   static QueryExecutor _openFile(File file) {
     return NativeDatabase.createInBackground(
@@ -245,6 +246,10 @@ class Database extends _$Database {
         }
         if (from < 27) {
           await _addColumnIfMissing(m, profiles, profiles.trustInbounds);
+        }
+        if (from < 28) {
+          await _addColumnIfMissing(m, profiles, profiles.trustInbounds);
+          await _createTableIfMissing(m, v2boardServiceCodes);
         }
       }),
       beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),

@@ -5,7 +5,7 @@ import 'dart:ffi' show Abi;
 const releaseFilePrefix = 'YuClash';
 
 /// The Core executable beside the app, without the platform's extension.
-const coreFileName = 'FlClashCore';
+const coreFileName = 'YuClashCore';
 
 enum ReleaseOs { windows, macos, linux, android }
 

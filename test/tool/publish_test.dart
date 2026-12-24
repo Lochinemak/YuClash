@@ -232,7 +232,7 @@ void main() {
 
   test('a release waits for every check a push runs', () {
     final jobs = workflowJobs();
-    final checks = jobs['dart']['if'];
+    final checks = jobs['test']['if'];
     final gated = [
       for (final MapEntry(:key, :value) in jobs.entries)
         if ((value as YamlMap)['if'] == checks) key,

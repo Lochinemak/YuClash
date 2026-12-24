@@ -10,7 +10,7 @@ YamlMap _yaml(String path) => loadYaml(_read(path)) as YamlMap;
 
 void main() {
   test('the app keeps its name', () {
-    expect(appName, 'FlClash');
+    expect(appName, 'YuClash');
     final installer = _yaml('windows/packaging/exe/make_config.yaml');
     expect(
       installer['display_name'],
@@ -64,7 +64,7 @@ void main() {
     expect(installer['app_name'], appName);
     expect(installer['display_name'], appName);
     expect(installer['executable_name'], '$binary.exe');
-    expect(installer['app_id'], '728B3532-C74B-4870-9068-BE70FE12A3E6');
+    expect(installer['app_id'], '84841234-8190-4271-B4D1-3A914BB78D77');
     expect(installer['install_dir_name'], isNull);
     expect(
       _read('windows/packaging/exe/inno_setup.iss'),
@@ -95,7 +95,7 @@ void main() {
     }
     expect(
       _yaml('linux/packaging/deb/make_config.yaml')['package_name'],
-      appName,
+      'yuclash',
     );
     expect(
       _yaml('linux/packaging/rpm/make_config.yaml')['package_name'],

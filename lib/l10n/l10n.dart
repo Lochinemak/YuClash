@@ -4674,7 +4674,7 @@ abstract class AppLocalizations {
   /// No description provided for @helperCorruptTip.
   ///
   /// In en, this message translates to:
-  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall YuClash to restore it.'**
+  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash to restore it.'**
   String get helperCorruptTip;
 
   /// No description provided for @helperInsecureDirTip.
@@ -8160,13 +8160,13 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipAppOnly.
   ///
   /// In en, this message translates to:
-  /// **'A feature of the app this was written for that YuClash does not have'**
+  /// **'A feature of the app this was written for that FlClash does not have'**
   String get mitmSkipAppOnly;
 
   /// No description provided for @mitmSkipReflect.
   ///
   /// In en, this message translates to:
-  /// **'YuClash cannot send packets back to their sender'**
+  /// **'FlClash cannot send packets back to their sender'**
   String get mitmSkipReflect;
 
   /// No description provided for @mitmSkipSkipVerifyAll.
@@ -9500,6 +9500,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not generated'**
   String get mitmTrustNotGenerated;
+
+  /// No description provided for @safeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe mode'**
+  String get safeMode;
+
+  /// No description provided for @safeModeAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} (Safe mode)'**
+  String safeModeAppTitle(Object appName);
+
+  /// No description provided for @localNetworkDeniedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Local network permission denied: using the gvisor stack, LAN is unreachable.'**
+  String get localNetworkDeniedTip;
+
+  /// No description provided for @geodataLoader.
+  ///
+  /// In en, this message translates to:
+  /// **'Geo low-memory mode'**
+  String get geodataLoader;
+
+  /// No description provided for @ruleSetMixedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'The rule set mixes domains and IP ranges, so its type cannot be told'**
+  String get ruleSetMixedTip;
+
+  /// No description provided for @stackMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Stack mode'**
+  String get stackMode;
+
+  /// No description provided for @memoryCoreHeapInuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Heap in use'**
+  String get memoryCoreHeapInuse;
+
+  /// No description provided for @memoryCoreHeapIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heap idle'**
+  String get memoryCoreHeapIdle;
+
+  /// No description provided for @memoryCoreStack.
+  ///
+  /// In en, this message translates to:
+  /// **'Goroutine stacks'**
+  String get memoryCoreStack;
+
+  /// No description provided for @memoryCoreRuntime.
+  ///
+  /// In en, this message translates to:
+  /// **'Runtime overhead'**
+  String get memoryCoreRuntime;
+
+  /// No description provided for @memoryAppResident.
+  ///
+  /// In en, this message translates to:
+  /// **'Resident memory'**
+  String get memoryAppResident;
+
+  /// No description provided for @memoryAppShared.
+  ///
+  /// In en, this message translates to:
+  /// **'App & shared'**
+  String get memoryAppShared;
+
+  /// No description provided for @memoryEstimateSharedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The Core runs inside the app process. Its share is estimated from runtime stats, and the rest counts as app and shared memory.'**
+  String get memoryEstimateSharedDesc;
+
+  /// No description provided for @advancedConfig.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced configuration'**
+  String get advancedConfig;
+
+  /// No description provided for @sourceIp.
+  ///
+  /// In en, this message translates to:
+  /// **'Source IP'**
+  String get sourceIp;
+
+  /// No description provided for @restartCoreTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to restart the core?'**
+  String get restartCoreTip;
+
+  /// No description provided for @forceRestartCoreTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to force restart the core?'**
+  String get forceRestartCoreTip;
+
+  /// No description provided for @customResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get customResources;
+
+  /// No description provided for @ipQualityLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get ipQualityLevel;
+
+  /// No description provided for @ipFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Flags'**
+  String get ipFlags;
+
+  /// No description provided for @ipQualitySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered by'**
+  String get ipQualitySource;
+
+  /// No description provided for @congestionControllerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'TCP congestion control works only with the mips stack.'**
+  String get congestionControllerDesc;
+
+  /// No description provided for @allowedIps.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed IPs'**
+  String get allowedIps;
+
+  /// No description provided for @ipQualityShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get ipQualityShort;
+
+  /// No description provided for @totalDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get totalDownload;
+
+  /// No description provided for @totalUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded'**
+  String get totalUpload;
+
+  /// No description provided for @editDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit dashboard'**
+  String get editDashboard;
+
+  /// No description provided for @customImportDroppedSubRules.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 SUB-RULE rule was dropped, since custom profiles do not support sub-rules} other{{label} SUB-RULE rules were dropped, since custom profiles do not support sub-rules}}'**
+  String customImportDroppedSubRules(num count, Object label);
+
+  /// No description provided for @mitmExitModules.
+  ///
+  /// In en, this message translates to:
+  /// **'From modules: {modules}'**
+  String mitmExitModules(Object modules);
+
+  /// No description provided for @mitmSkipHttpRulePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'URL-REGEX and USER-AGENT rules only take a REJECT policy'**
+  String get mitmSkipHttpRulePolicy;
+
+  /// No description provided for @mitmSkipConditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditional rewrites are not supported'**
+  String get mitmSkipConditional;
+
+  /// No description provided for @mitmSkipNotDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Its file has not been downloaded'**
+  String get mitmSkipNotDownloaded;
+
+  /// No description provided for @batchLineInputTip.
+  ///
+  /// In en, this message translates to:
+  /// **'One item per line'**
+  String get batchLineInputTip;
+
+  /// No description provided for @subscriptionPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription plan'**
+  String get subscriptionPlan;
+
+  /// No description provided for @expiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiration'**
+  String get expiration;
+
+  /// No description provided for @deviceUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Device limit'**
+  String get deviceUsage;
+
+  /// No description provided for @v2boardAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'V2Board account'**
+  String get v2boardAccount;
+
+  /// No description provided for @serviceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Service code'**
+  String get serviceCode;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @emailTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get emailTip;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get login;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get logout;
+
+  /// No description provided for @customSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get customSetup;
+
+  /// No description provided for @customSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip sign-in and add a subscription yourself'**
+  String get customSetupHint;
+
+  /// No description provided for @hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get hide;
+
+  /// No description provided for @refreshSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh subscription'**
+  String get refreshSubscription;
+
+  /// No description provided for @subscriptionUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription updated'**
+  String get subscriptionUpdated;
+
+  /// No description provided for @invalidV2boardServerConfiguration.
+  ///
+  /// In en, this message translates to:
+  /// **'Service configuration is unavailable'**
+  String get invalidV2boardServerConfiguration;
+
+  /// No description provided for @invalidV2boardServerCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid service code'**
+  String get invalidV2boardServerCode;
+
+  /// No description provided for @invalidV2boardSubscriptionUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'V2Board returned an invalid subscription URL'**
+  String get invalidV2boardSubscriptionUrl;
+
+  /// No description provided for @invalidV2boardResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The V2Board server returned an invalid response'**
+  String get invalidV2boardResponse;
+
+  /// No description provided for @missingV2boardSubscriptionUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'The V2Board account has no subscription URL'**
+  String get missingV2boardSubscriptionUrl;
+
+  /// No description provided for @networkException.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error, please check your connection and try again'**
+  String get networkException;
 }
 
 class _AppLocalizationsDelegate

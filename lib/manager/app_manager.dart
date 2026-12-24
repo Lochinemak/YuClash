@@ -234,7 +234,7 @@ class _SidePaddingRemoved extends StatelessWidget {
   }
 }
 
-class AppSidebarContainer extends ConsumerWidget {
+class AppSidebarContainer extends ConsumerStatefulWidget {
   final Widget child;
 
   const AppSidebarContainer({super.key, required this.child});
@@ -354,11 +354,24 @@ class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
               child: _SidePaddingRemoved(
                 left: !isLtr,
                 right: isLtr,
-                child: _Sidebar(
-                  items: navigationItems,
-                  currentIndex: currentIndex,
-                  viewMode: viewMode,
-                  onSelected: onSelected,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: _Sidebar(
+                        items: navigationItems,
+                        currentIndex: currentIndex,
+                        viewMode: viewMode,
+                        onSelected: (index) {
+                          _handleToPage(navigationItems[index].label);
+                        },
+                      ),
+                    ),
+                    if (_buildAccountButton(session) case final button?)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: button,
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -380,7 +393,7 @@ class _AppSidebarContainerState extends ConsumerState<AppSidebarContainer> {
             child: ClipRect(
               child: LayoutBuilder(
                 builder: (_, constraints) {
-                  _updateSideBarWidth(ref, constraints.maxWidth);
+                  _updateSideBarWidth(constraints.maxWidth);
                   return _SidePaddingRemoved(
                     left: hasSidebar && isLtr,
                     right: hasSidebar && !isLtr,

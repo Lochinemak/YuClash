@@ -1,5 +1,5 @@
-HELPER_SERVICE_NAME=FlClashHelperService
-HELPER_PORT_KEY=SYSTEM\CurrentControlSet\Services\FlClashHelperService\Runtime
+HELPER_SERVICE_NAME=YuClashHelperService
+HELPER_PORT_KEY=SYSTEM\CurrentControlSet\Services\YuClashHelperService\Runtime
 HELPER_PORT_VALUE=Port
-HELPER_UNIT_PATH=/etc/systemd/system/flclash-helper.service
+HELPER_UNIT_PATH=/etc/systemd/system/yuclash-helper.service
 HELPER_SOCKET_PATH=/run/flclash/helper.sock

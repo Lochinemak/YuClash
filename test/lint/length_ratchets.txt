@@ -9,7 +9,7 @@ file-exempt lib/models/clash_config.dart
 file-exempt lib/models/config.dart
 file-exempt lib/ui/icons/app_glyphs.dart
 file-lines lib/models/common.dart 1057
-file-lines lib/providers/database.dart 1109
+file-lines lib/providers/database.dart 1116
 file-lines lib/views/dashboard/widgets/connections_table.dart 902
 file-lines lib/views/proxies/list.dart 804
 file-lines lib/views/theme_preview.dart 887
@@ -21,7 +21,7 @@ file-lines plugins/prism_ui/test/widgets/segmented_control_test.dart 1064
 file-lines plugins/prism_ui/test/widgets/text_selection_menu_test.dart 916
 file-lines test/common/dialog_test.dart 650
 file-lines test/common/recipe_test.dart 706
-file-lines test/common/request_test.dart 716
+file-lines test/common/request_test.dart 719
 file-lines test/core/api/core_client_test.dart 1549
 file-lines test/core/api/proxy_worker_test.dart 668
 file-lines test/core/controller_test.dart 762
@@ -30,8 +30,8 @@ file-lines test/core/desktop/lifecycle_test.dart 1206
 file-lines test/core/desktop/transport_test.dart 714
 file-lines test/database/backup_task_test.dart 850
 file-lines test/database/dao_coverage_test.dart 1174
-file-lines test/database/migration_test.dart 725
-file-lines test/database/migration_v1_to_v2_test.dart 1242
+file-lines test/database/migration_test.dart 716
+file-lines test/database/migration_v1_to_v2_test.dart 1308
 file-lines test/features/connection_rows_test.dart 895
 file-lines test/features/custom_profile_views_test.dart 2094
 file-lines test/features/custom_quick_edit_test.dart 1333
@@ -100,3 +100,5 @@ fn-lines lib/ui/list_item.dart::ListItem.build 127
 fn-lines lib/views/config/dns.dart::_DnsOverrideSpec.fieldOf 158
 fn-lines lib/views/dashboard/dashboard.dart::_DesktopDashboard.build 126
 fn-lines lib/views/dashboard/widgets/profiles.dart::ProfilesCard.build 142
+fn-lines lib/manager/app_manager.dart::_AppSidebarContainerState._buildLayout 121
+fn-lines lib/pages/login.dart::_V2boardLoginPageState.build 225

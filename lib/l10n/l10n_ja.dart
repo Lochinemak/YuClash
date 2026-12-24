@@ -2429,7 +2429,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Helper サービスが利用できないため、TUN モードを有効にできません。YuClash を再インストールしてください。';
+      'Helper サービスが利用できないため、TUN モードを有効にできません。FlClash を再インストールしてください。';
 
   @override
   String get helperInsecureDirTip =>
@@ -4397,10 +4397,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mitmSkipProxies => 'モジュールはプロキシやプロキシグループを変更できません';
 
   @override
-  String get mitmSkipAppOnly => '元のアプリ固有の機能で、YuClash には対応するものがありません';
+  String get mitmSkipAppOnly => '元のアプリ固有の機能で、FlClash には対応するものがありません';
 
   @override
-  String get mitmSkipReflect => 'YuClash はパケットを送信元へ折り返せません';
+  String get mitmSkipReflect => 'FlClash はパケットを送信元へ折り返せません';
 
   @override
   String get mitmSkipSkipVerifyAll => 'すべてのホストで証明書の検証を無効にすることはできません';
@@ -5173,4 +5173,177 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '未生成';
+
+  @override
+  String get safeMode => 'セーフモード';
+
+  @override
+  String safeModeAppTitle(Object appName) {
+    return '$appName（セーフモード）';
+  }
+
+  @override
+  String get localNetworkDeniedTip =>
+      'ローカルネットワークの権限が拒否されたため gvisor スタックを使用します。LAN にはアクセスできません。';
+
+  @override
+  String get geodataLoader => 'Geo低メモリモード';
+
+  @override
+  String get ruleSetMixedTip => 'ルールセットにドメインと IP 範囲が混在しているため、種類を判別できません';
+
+  @override
+  String get stackMode => 'スタックモード';
+
+  @override
+  String get memoryCoreHeapInuse => '使用中のヒープ';
+
+  @override
+  String get memoryCoreHeapIdle => '未使用のヒープ';
+
+  @override
+  String get memoryCoreStack => 'ゴルーチンスタック';
+
+  @override
+  String get memoryCoreRuntime => 'ランタイムのオーバーヘッド';
+
+  @override
+  String get memoryAppResident => '常駐メモリ';
+
+  @override
+  String get memoryAppShared => 'アプリと共有';
+
+  @override
+  String get memoryEstimateSharedDesc =>
+      'コアはアプリと同じプロセスで動作します。コア分はランタイム統計から推定し、残りはアプリと共有メモリとして計上します。';
+
+  @override
+  String get advancedConfig => '詳細設定';
+
+  @override
+  String get sourceIp => '送信元IP';
+
+  @override
+  String get restartCoreTip => 'コアを再起動してもよろしいですか？';
+
+  @override
+  String get forceRestartCoreTip => 'コアを強制再起動してもよろしいですか？';
+
+  @override
+  String get customResources => 'カスタム';
+
+  @override
+  String get ipQualityLevel => 'レベル';
+
+  @override
+  String get ipFlags => '検出';
+
+  @override
+  String get ipQualitySource => '採用したソース';
+
+  @override
+  String get congestionControllerDesc => 'TCP 輻輳制御は mips スタックでのみ有効です。';
+
+  @override
+  String get allowedIps => '許可する IP';
+
+  @override
+  String get ipQualityShort => '品質';
+
+  @override
+  String get totalDownload => 'ダウンロード量';
+
+  @override
+  String get totalUpload => 'アップロード量';
+
+  @override
+  String get editDashboard => 'ダッシュボードを編集';
+
+  @override
+  String customImportDroppedSubRules(num count, Object label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'カスタム設定はサブルールに対応していないため、SUB-RULE ルール $label 件を破棄しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mitmExitModules(Object modules) {
+    return 'モジュール：$modules';
+  }
+
+  @override
+  String get mitmSkipHttpRulePolicy =>
+      'URL-REGEX と USER-AGENT のルールは REJECT 系のポリシーのみ使えます';
+
+  @override
+  String get mitmSkipConditional => '条件付きの書き換えには対応していません';
+
+  @override
+  String get mitmSkipNotDownloaded => 'ファイルがまだダウンロードされていません';
+
+  @override
+  String get batchLineInputTip => '1 行に 1 項目';
+
+  @override
+  String get subscriptionPlan => 'サブスクリプションプラン';
+
+  @override
+  String get expiration => '有効期限';
+
+  @override
+  String get deviceUsage => 'デバイス数制限';
+
+  @override
+  String get v2boardAccount => 'V2Boardアカウント';
+
+  @override
+  String get serviceCode => 'サービスコード';
+
+  @override
+  String get email => 'メールアドレス';
+
+  @override
+  String get emailTip => '有効なメールアドレスを入力してください';
+
+  @override
+  String get login => 'ログイン';
+
+  @override
+  String get logout => 'ログアウト';
+
+  @override
+  String get customSetup => 'カスタム';
+
+  @override
+  String get customSetupHint => 'ログインをスキップして自分でサブスクリプションを追加';
+
+  @override
+  String get hide => '非表示';
+
+  @override
+  String get refreshSubscription => 'サブスクリプションを更新';
+
+  @override
+  String get subscriptionUpdated => 'サブスクリプションを更新しました';
+
+  @override
+  String get invalidV2boardServerConfiguration => 'サービス設定を利用できません';
+
+  @override
+  String get invalidV2boardServerCode => '有効なサービスコードを入力してください';
+
+  @override
+  String get invalidV2boardSubscriptionUrl => 'V2Board から無効な購読 URL が返されました';
+
+  @override
+  String get invalidV2boardResponse => 'V2Board サーバーから無効な応答が返されました';
+
+  @override
+  String get missingV2boardSubscriptionUrl => 'V2Board アカウントに購読 URL がありません';
+
+  @override
+  String get networkException => 'ネットワークエラーです。接続を確認してから再試行してください';
 }

@@ -2537,7 +2537,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите YuClash.';
+      'Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите FlClash.';
 
   @override
   String get helperInsecureDirTip =>
@@ -4596,11 +4596,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'Это функция исходного приложения, которой нет в YuClash';
+      'Это функция исходного приложения, которой нет в FlClash';
 
   @override
   String get mitmSkipReflect =>
-      'YuClash не может отправить пакеты обратно отправителю';
+      'FlClash не может отправить пакеты обратно отправителю';
 
   @override
   String get mitmSkipSkipVerifyAll =>
@@ -5422,4 +5422,193 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Не создан';
+
+  @override
+  String get safeMode => 'Безопасный режим';
+
+  @override
+  String safeModeAppTitle(Object appName) {
+    return '$appName (Безопасный режим)';
+  }
+
+  @override
+  String get localNetworkDeniedTip =>
+      'Доступ к локальной сети запрещён: используется стек gvisor, локальная сеть недоступна.';
+
+  @override
+  String get geodataLoader => 'Geo: экономия памяти';
+
+  @override
+  String get ruleSetMixedTip =>
+      'Набор правил смешивает домены и диапазоны IP, поэтому его тип не определить';
+
+  @override
+  String get stackMode => 'Режим стека';
+
+  @override
+  String get memoryCoreHeapInuse => 'Используемая куча';
+
+  @override
+  String get memoryCoreHeapIdle => 'Свободная куча';
+
+  @override
+  String get memoryCoreStack => 'Стеки горутин';
+
+  @override
+  String get memoryCoreRuntime => 'Накладные расходы среды';
+
+  @override
+  String get memoryAppResident => 'Резидентная память';
+
+  @override
+  String get memoryAppShared => 'Приложение и общая';
+
+  @override
+  String get memoryEstimateSharedDesc =>
+      'Ядро работает в процессе приложения. Его доля оценивается по статистике среды выполнения, остальное относится к приложению и общей памяти.';
+
+  @override
+  String get advancedConfig => 'Расширенная конфигурация';
+
+  @override
+  String get sourceIp => 'IP источника';
+
+  @override
+  String get restartCoreTip => 'Вы уверены, что хотите перезапустить ядро?';
+
+  @override
+  String get forceRestartCoreTip =>
+      'Вы уверены, что хотите принудительно перезапустить ядро?';
+
+  @override
+  String get customResources => 'Пользовательские';
+
+  @override
+  String get ipQualityLevel => 'Уровень';
+
+  @override
+  String get ipFlags => 'Метки';
+
+  @override
+  String get ipQualitySource => 'Источник ответа';
+
+  @override
+  String get congestionControllerDesc =>
+      'Управление перегрузкой TCP действует только со стеком mips.';
+
+  @override
+  String get allowedIps => 'Разрешённые IP';
+
+  @override
+  String get ipQualityShort => 'Качество';
+
+  @override
+  String get totalDownload => 'Загружено';
+
+  @override
+  String get totalUpload => 'Отдано';
+
+  @override
+  String get editDashboard => 'Изменить панель';
+
+  @override
+  String customImportDroppedSubRules(num count, Object label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Пользовательские профили не поддерживают подправила, поэтому отброшено $label правила SUB-RULE',
+      many:
+          'Пользовательские профили не поддерживают подправила, поэтому отброшено $label правил SUB-RULE',
+      few:
+          'Пользовательские профили не поддерживают подправила, поэтому отброшено $label правила SUB-RULE',
+      one:
+          'Пользовательские профили не поддерживают подправила, поэтому отброшено $label правило SUB-RULE',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mitmExitModules(Object modules) {
+    return 'Из модулей: $modules';
+  }
+
+  @override
+  String get mitmSkipHttpRulePolicy =>
+      'Правила URL-REGEX и USER-AGENT допускают только политику REJECT';
+
+  @override
+  String get mitmSkipConditional => 'Условные перезаписи не поддерживаются';
+
+  @override
+  String get mitmSkipNotDownloaded => 'Его файл ещё не загружен';
+
+  @override
+  String get batchLineInputTip => 'По одному элементу в строке';
+
+  @override
+  String get subscriptionPlan => 'Тарифный план';
+
+  @override
+  String get expiration => 'Срок действия';
+
+  @override
+  String get deviceUsage => 'Лимит устройств';
+
+  @override
+  String get v2boardAccount => 'Учетная запись V2Board';
+
+  @override
+  String get serviceCode => 'Код сервиса';
+
+  @override
+  String get email => 'Электронная почта';
+
+  @override
+  String get emailTip => 'Введите корректный адрес электронной почты';
+
+  @override
+  String get login => 'Войти';
+
+  @override
+  String get logout => 'Выйти';
+
+  @override
+  String get customSetup => 'Свои настройки';
+
+  @override
+  String get customSetupHint =>
+      'Пропустить вход и добавить подписку самостоятельно';
+
+  @override
+  String get hide => 'Скрыть';
+
+  @override
+  String get refreshSubscription => 'Обновить подписку';
+
+  @override
+  String get subscriptionUpdated => 'Подписка обновлена';
+
+  @override
+  String get invalidV2boardServerConfiguration =>
+      'Конфигурация сервиса недоступна';
+
+  @override
+  String get invalidV2boardServerCode => 'Введите корректный код сервиса';
+
+  @override
+  String get invalidV2boardSubscriptionUrl =>
+      'V2Board вернул некорректный URL подписки';
+
+  @override
+  String get invalidV2boardResponse =>
+      'Сервер V2Board вернул некорректный ответ';
+
+  @override
+  String get missingV2boardSubscriptionUrl =>
+      'Для учетной записи V2Board отсутствует URL подписки';
+
+  @override
+  String get networkException =>
+      'Ошибка сети. Проверьте подключение и повторите попытку';
 }

@@ -82,8 +82,8 @@ class AboutView extends ConsumerWidget {
         _buildLinkItem(
           leading: buildLeading(AppGlyphs.send),
           title: 'Telegram',
-          url: 'https://t.me/FlClash',
-          label: 't.me/FlClash',
+          url: 'https://t.me/+G-veVtwBOl4wODc1',
+          label: 't.me/+G-veVtwBOl4wODc1',
         ),
       ],
     );

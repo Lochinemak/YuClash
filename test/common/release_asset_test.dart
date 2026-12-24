@@ -86,7 +86,7 @@ void main() {
       expect(nightly, '0.9.4-nightly.20261106.394f5bb');
       expect(
         name(ReleaseOs.linux, ReleaseArch.amd64, 'AppImage', version: nightly),
-        'FlClash-0.9.4-nightly.20261106.394f5bb-linux-amd64.AppImage',
+        'YuClash-0.9.4-nightly.20261106.394f5bb-linux-amd64.AppImage',
       );
     });
 

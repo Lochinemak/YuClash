@@ -237,7 +237,7 @@
 
   // ---- Theme -----------------------------------------------------------------------------------------------------
 
-  const ACCENTS = ['vermilion', 'blue', 'purple', 'pink', 'orange', 'yellow', 'green', 'graphite'];
+  const ACCENTS = ['blue', 'purple', 'pink', 'orange', 'yellow', 'green', 'graphite'];
   const SWATCH_FORMS = ['cookie9', 'clover', 'sunny', 'flower', 'cookie6', 'softBurst', 'clover8', 'cookie12'];
   const theme = { picked: null, style: 'vivid', mode: 'system', auto: 'purple' };
 
@@ -1118,7 +1118,7 @@
   const [railAhead, railPast, needle] = $('#rail-ticks').children;
   const stops = $$('a[data-part]', rail).map((link) => ({ link, el: $(link.hash), top: 0 }));
   const grounds = [['#core', 'field'], ['#platforms', 'tint'], ['#theme', 'tint'], ['#download', 'field']].map(([id, name]) => ({ name, el: $(id) }));
-  let worn = 'vermilion';
+  let worn = 'blue';
   const zones = $$('main > section, #foot').map((el) => {
     worn = el.dataset.accentStep ?? worn;
     return { el, step: el.id === 'theme' ? null : worn, top: 0, height: 0 };

@@ -2561,7 +2561,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Service Helper indisponible ; le mode TUN ne peut pas être activé. Réinstallez YuClash pour le rétablir.';
+      'Service Helper indisponible ; le mode TUN ne peut pas être activé. Réinstallez FlClash pour le rétablir.';
 
   @override
   String get helperInsecureDirTip =>
@@ -4642,11 +4642,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'Fonction propre à l’app d’origine, sans équivalent dans YuClash';
+      'Fonction propre à l’app d’origine, sans équivalent dans FlClash';
 
   @override
   String get mitmSkipReflect =>
-      'YuClash ne peut pas renvoyer les paquets à leur expéditeur';
+      'FlClash ne peut pas renvoyer les paquets à leur expéditeur';
 
   @override
   String get mitmSkipSkipVerifyAll =>
@@ -5476,4 +5476,191 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Non généré';
+
+  @override
+  String get safeMode => 'Mode sans échec';
+
+  @override
+  String safeModeAppTitle(Object appName) {
+    return '$appName (mode sans échec)';
+  }
+
+  @override
+  String get localNetworkDeniedTip =>
+      'Autorisation du réseau local refusée : la pile gvisor est utilisée, le LAN est inaccessible.';
+
+  @override
+  String get geodataLoader => 'Mode Geo à faible mémoire';
+
+  @override
+  String get ruleSetMixedTip =>
+      'Le jeu de règles mélange des domaines et des plages d’IP : son type est indéterminable';
+
+  @override
+  String get stackMode => 'Mode de pile';
+
+  @override
+  String get memoryCoreHeapInuse => 'Tas utilisé';
+
+  @override
+  String get memoryCoreHeapIdle => 'Tas inactif';
+
+  @override
+  String get memoryCoreStack => 'Piles de goroutines';
+
+  @override
+  String get memoryCoreRuntime => 'Surcharge du runtime';
+
+  @override
+  String get memoryAppResident => 'Mémoire résidente';
+
+  @override
+  String get memoryAppShared => 'App et partagée';
+
+  @override
+  String get memoryEstimateSharedDesc =>
+      'Le cœur s’exécute dans le processus de l’app. Sa part est estimée à partir des statistiques du runtime, et le reste compte comme mémoire de l’app et partagée.';
+
+  @override
+  String get advancedConfig => 'Configuration avancée';
+
+  @override
+  String get sourceIp => 'IP source';
+
+  @override
+  String get restartCoreTip => 'Voulez-vous vraiment redémarrer le cœur ?';
+
+  @override
+  String get forceRestartCoreTip =>
+      'Voulez-vous vraiment forcer le redémarrage du cœur ?';
+
+  @override
+  String get customResources => 'Personnalisé';
+
+  @override
+  String get ipQualityLevel => 'Niveau';
+
+  @override
+  String get ipFlags => 'Indicateurs';
+
+  @override
+  String get ipQualitySource => 'Réponse de';
+
+  @override
+  String get congestionControllerDesc =>
+      'Le contrôle de congestion TCP ne fonctionne qu’avec la pile mips.';
+
+  @override
+  String get allowedIps => 'IP autorisées';
+
+  @override
+  String get ipQualityShort => 'Qualité';
+
+  @override
+  String get totalDownload => 'Reçu';
+
+  @override
+  String get totalUpload => 'Envoyé';
+
+  @override
+  String get editDashboard => 'Modifier le tableau de bord';
+
+  @override
+  String customImportDroppedSubRules(num count, Object label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$label règles SUB-RULE ont été abandonnées, car les profils personnalisés ne prennent pas en charge les sous-règles',
+      one:
+          '1 règle SUB-RULE a été abandonnée, car les profils personnalisés ne prennent pas en charge les sous-règles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mitmExitModules(Object modules) {
+    return 'Des modules : $modules';
+  }
+
+  @override
+  String get mitmSkipHttpRulePolicy =>
+      'Les règles URL-REGEX et USER-AGENT n’acceptent qu’une stratégie REJECT';
+
+  @override
+  String get mitmSkipConditional =>
+      'Les réécritures conditionnelles ne sont pas prises en charge';
+
+  @override
+  String get mitmSkipNotDownloaded =>
+      'Son fichier n’a pas encore été téléchargé';
+
+  @override
+  String get batchLineInputTip => 'Un élément par ligne';
+
+  @override
+  String get subscriptionPlan => 'Forfait';
+
+  @override
+  String get expiration => 'Expiration';
+
+  @override
+  String get deviceUsage => 'Limite d’appareils';
+
+  @override
+  String get v2boardAccount => 'Compte V2Board';
+
+  @override
+  String get serviceCode => 'Code de service';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get emailTip => 'Saisissez une adresse e-mail valide';
+
+  @override
+  String get login => 'Se connecter';
+
+  @override
+  String get logout => 'Se déconnecter';
+
+  @override
+  String get customSetup => 'Personnalisé';
+
+  @override
+  String get customSetupHint =>
+      'Ignorer la connexion et ajouter un abonnement vous-même';
+
+  @override
+  String get hide => 'Masquer';
+
+  @override
+  String get refreshSubscription => 'Actualiser l’abonnement';
+
+  @override
+  String get subscriptionUpdated => 'Abonnement mis à jour';
+
+  @override
+  String get invalidV2boardServerConfiguration =>
+      'La configuration du service est indisponible';
+
+  @override
+  String get invalidV2boardServerCode => 'Saisissez un code de service valide';
+
+  @override
+  String get invalidV2boardSubscriptionUrl =>
+      'V2Board a renvoyé une URL d’abonnement invalide';
+
+  @override
+  String get invalidV2boardResponse =>
+      'Le serveur V2Board a renvoyé une réponse invalide';
+
+  @override
+  String get missingV2boardSubscriptionUrl =>
+      'Le compte V2Board n’a pas d’URL d’abonnement';
+
+  @override
+  String get networkException =>
+      'Erreur réseau, vérifiez votre connexion et réessayez';
 }

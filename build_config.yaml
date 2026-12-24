@@ -1,4 +1,4 @@
 concord_dir: concord
-core_bundle_id: com.follow.clash.core
-product_name: FlClash
+core_bundle_id: com.yucloud.clash.core
+product_name: YuClash
 helper_dir: services/helper

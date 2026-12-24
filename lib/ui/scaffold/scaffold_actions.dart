@@ -44,7 +44,8 @@ Widget? _buildLeadingButton(
   }
   final route = ModalRoute.of(context);
   if (route?.impliesAppBarDismissal != true) {
-    return null;
+    final action = ScaffoldLeadingAction.maybeOf(context);
+    return action == null ? null : AppBarActionButton(data: action);
   }
   return _buildPopButton(
     context,
