@@ -66,11 +66,11 @@ class BatteryPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAw
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        methodChannel = MethodChannel(binding.binaryMessenger, "${Components.PACKAGE_NAME}/battery")
+        methodChannel = MethodChannel(binding.binaryMessenger, "${Components.FLUTTER_CHANNEL_NAMESPACE}/battery")
         methodChannel.setMethodCallHandler(this)
         eventChannel = EventChannel(
             binding.binaryMessenger,
-            "${Components.PACKAGE_NAME}/battery/optimization",
+            "${Components.FLUTTER_CHANNEL_NAMESPACE}/battery/optimization",
         )
         eventChannel.setStreamHandler(this)
     }

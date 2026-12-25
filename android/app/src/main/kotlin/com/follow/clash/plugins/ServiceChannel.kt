@@ -202,6 +202,6 @@ internal class ServiceChannel(
     }
 
     companion object {
-        val NAME = "${Components.PACKAGE_NAME}/service"
+        val NAME = "${Components.FLUTTER_CHANNEL_NAMESPACE}/service"
     }
 }

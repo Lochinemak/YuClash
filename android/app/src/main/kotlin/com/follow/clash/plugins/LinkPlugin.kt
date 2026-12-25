@@ -23,7 +23,7 @@ class LinkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware
     private var launchIntent: Intent? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        channel = MethodChannel(binding.binaryMessenger, "${Components.PACKAGE_NAME}/link")
+        channel = MethodChannel(binding.binaryMessenger, "${Components.FLUTTER_CHANNEL_NAMESPACE}/link")
         channel.setMethodCallHandler(this)
     }
 
