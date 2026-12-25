@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.3 (2026-12-25)
+
+**Bug Fixes**
+
+- **android** Restore the Android service and plugin channel names after updating to 1.1.2 (189d2f0)
+
 ## v1.1.2 (2026-12-25)
 
 **Features**
