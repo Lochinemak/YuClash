@@ -23,6 +23,8 @@ class Dist {
 
   String get core => p.join(out, manifest.core.file);
   String get library => p.join(out, manifest.library);
+  String? get weftLibrary =>
+      manifest.weftLibrary == null ? null : p.join(out, manifest.weftLibrary!);
 }
 
 String _cacheDir(String rootDir) =>
@@ -102,12 +104,14 @@ class DistManifest {
   const DistManifest({
     required this.core,
     required this.library,
+    this.weftLibrary,
     required this.files,
     required this.directories,
   });
 
   final ({String file, String sha256}) core;
   final String library;
+  final String? weftLibrary;
   final List<String> files;
   final List<String> directories;
 
@@ -127,9 +131,15 @@ class DistManifest {
         'directories': final List<Object?> directories,
       },
     } when [...files, ...directories].every((name) => name is String)) {
+      final weftLibrary = switch (json['weft']) {
+        {'file': final String file} => file,
+        null => null,
+        _ => throw BuildException('$path has a malformed weft entry'),
+      };
       return DistManifest(
         core: (file: coreFile, sha256: coreSha),
         library: library,
+        weftLibrary: weftLibrary,
         files: files.cast<String>(),
         directories: directories.cast<String>(),
       );

@@ -75,6 +75,7 @@ Future<BuildReport> buildPlatform(BuildRequest request) async {
     final files = {
       '$coreName$ext': dist.core,
       dist.manifest.library: dist.library,
+      ?dist.manifest.weftLibrary: ?dist.weftLibrary,
     };
 
     final coreSha256 = target.hasHelper ? dist.manifest.core.sha256 : null;

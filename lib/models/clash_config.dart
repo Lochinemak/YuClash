@@ -255,6 +255,7 @@ const customProxyTypes = [
   'openvpn',
   'zerotier',
   'easytier',
+  'weft',
 ];
 
 /// The standard methods of sing-shadowsocks2, which mihomo's ss adapter
@@ -520,6 +521,7 @@ extension CustomProxyExt on CustomProxy {
       'network-name',
       if (!definition.containsKey('listeners')) 'peers',
     },
+    'weft' => const {'user', 'password', 'entries'},
     'socks5' ||
     'http' ||
     'tuic' ||
