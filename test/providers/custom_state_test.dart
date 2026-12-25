@@ -44,6 +44,7 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
     'parse/ss',
     'parse/tls',
     'parse/transport',
+    'parse/weft',
     'parse/wireguard',
     'openvpn',
     'rematch',
@@ -1147,6 +1148,7 @@ void main() {
       'ssh': ['parse_ssh'],
       'mieru': ['parse_mieru'],
       'easytier': ['easytier'],
+      'weft': ['weft'],
       'masque': ['masque'],
       'openvpn': ['openvpn'],
       'rematch': ['rematch'],
@@ -1331,6 +1333,7 @@ void main() {
     const notInProtocolFields = {
       'zerotier': {'network'},
       'easytier': {'network-name', 'peers'},
+      'weft': {'user', 'password', 'entries'},
     };
     for (final type in customProxyTypes) {
       final proxy = CustomProxy(id: 0, definition: {'type': type});
