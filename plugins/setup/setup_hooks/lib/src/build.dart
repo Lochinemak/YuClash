@@ -80,12 +80,18 @@ Future<BuildReport> buildPlatform(BuildRequest request) async {
 
     final coreSha256 = target.hasHelper ? dist.manifest.core.sha256 : null;
     if (coreSha256 != null) {
-      final helper = await RustBuilder(
-        rootDir: rootDir,
-        config: config,
-        cache: cache,
-        harnessInputs: harnessInputs,
-      ).build(target, coreSha256, dist.manifest.library);
+      final helper =
+          await RustBuilder(
+            rootDir: rootDir,
+            config: config,
+            cache: cache,
+            harnessInputs: harnessInputs,
+          ).build(
+            target,
+            coreSha256,
+            dist.manifest.library,
+            weftLibrary: dist.manifest.weftLibrary,
+          );
       files['$helperName$ext'] = helper.path;
       inputs.addAll(helper.inputs);
     }

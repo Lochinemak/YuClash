@@ -50,12 +50,14 @@ void main() {
           bundle: 'build/linux/arm64/release/bundle',
           core: 'YuClashCore',
           library: 'libconcord_tsnet.so',
+          weft: 'libconcord_weft.so',
         ),
         (
           os: ReleaseOs.windows,
           bundle: 'build/windows/arm64/runner/Release',
           core: 'YuClashCore.exe',
           library: 'concord_tsnet.dll',
+          weft: 'concord_weft.dll',
         ),
         (
           os: ReleaseOs.macos,
@@ -63,6 +65,7 @@ void main() {
               'build/macos/Build/Products/Release/YuClash.app/Contents/MacOS',
           core: 'YuClashCore',
           library: 'libconcord_tsnet.dylib',
+          weft: 'libconcord_weft.dylib',
         ),
       ];
 
@@ -70,12 +73,24 @@ void main() {
         final dir = Directory(p.join(root.path, item.bundle))
           ..createSync(recursive: true);
         final bytes = utf8.encode('lib-${item.os.name}');
+        final weftBytes = utf8.encode('weft-${item.os.name}');
         final hash = sha256.convert(bytes).toString();
+        final weftHash = sha256.convert(weftBytes).toString();
         File(p.join(dir.path, item.library)).writeAsBytesSync(bytes);
-        File(p.join(dir.path, item.core)).writeAsStringSync('core $hash');
+        File(p.join(dir.path, item.weft)).writeAsBytesSync(weftBytes);
+        File(
+          p.join(dir.path, item.core),
+        ).writeAsStringSync('core $hash $weftHash');
 
         final task = verifyTsnetPin(_context(root, item.os))!;
         await task.run(verbose: false);
+
+        File(p.join(dir.path, item.weft)).writeAsStringSync('tampered');
+        await expectLater(
+          task.run(verbose: false),
+          throwsA(isA<PackageError>()),
+        );
+        File(p.join(dir.path, item.weft)).writeAsBytesSync(weftBytes);
 
         File(p.join(dir.path, item.library)).writeAsStringSync('tampered');
         await expectLater(
