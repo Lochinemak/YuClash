@@ -181,6 +181,7 @@ class Bootstrap {
       );
     }
     logPort = globalState.addLog;
+    _logPreviousExitInfo();
     await _container.read(coreActionProvider.notifier).startCore();
     try {
       if (!_bootDecision.isDegraded) {
@@ -195,6 +196,26 @@ class Bootstrap {
     }
     await bootGuard.markRunning();
     unawaited(_container.read(locationPermissionsProvider.notifier).refresh());
+  }
+
+  void _logPreviousExitInfo() {
+    final exitInfo = bootGuard.lastExitInfo;
+    if (exitInfo == null) {
+      return;
+    }
+    final abnormal =
+        exitInfo.reason.isCrash ||
+        exitInfo.reason == AppExitReason.lowMemory ||
+        exitInfo.reason == AppExitReason.signaled ||
+        exitInfo.javaCrash != null;
+    final level = abnormal ? LogLevel.warning : LogLevel.info;
+    commonPrint.log('Previous process exit: $exitInfo', logLevel: level);
+    if (exitInfo.javaCrash case final crash?) {
+      commonPrint.log('Previous uncaught crash:\n$crash', logLevel: level);
+    }
+    if (exitInfo.trace case final trace?) {
+      commonPrint.log('Previous exit trace: $trace', logLevel: level);
+    }
   }
 
   Future<void> _showCrashRecoveryTip() async {

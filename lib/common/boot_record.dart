@@ -64,11 +64,21 @@ class AppExitInfo {
   final AppExitReason reason;
   final int timestamp;
   final String? description;
+  final int? status;
+  final int? pss;
+  final int? rss;
+  final String? trace;
+  final String? javaCrash;
 
   const AppExitInfo({
     required this.reason,
     required this.timestamp,
     this.description,
+    this.status,
+    this.pss,
+    this.rss,
+    this.trace,
+    this.javaCrash,
   });
 
   static AppExitInfo? fromJson(Object? json) {
@@ -80,16 +90,28 @@ class AppExitInfo {
       return null;
     }
     final description = json['description'];
+    final status = json['status'];
+    final pss = json['pss'];
+    final rss = json['rss'];
+    final trace = json['trace'];
+    final javaCrash = json['javaCrash'];
     return AppExitInfo(
       reason: AppExitReason.fromCode(json['reason']),
       timestamp: timestamp,
       description: description is String ? description : null,
+      status: status is int ? status : null,
+      pss: pss is int ? pss : null,
+      rss: rss is int ? rss : null,
+      trace: trace is String ? trace : null,
+      javaCrash: javaCrash is String ? javaCrash : null,
     );
   }
 
   @override
   String toString() =>
-      'AppExitInfo(${reason.name}, $timestamp, ${description ?? '-'})';
+      'AppExitInfo(${reason.name}, status=${status ?? '-'}, '
+      'pss=${pss ?? '-'}KB, rss=${rss ?? '-'}KB, '
+      'ts=$timestamp, ${description ?? '-'})';
 }
 
 enum BootStage { starting, running }

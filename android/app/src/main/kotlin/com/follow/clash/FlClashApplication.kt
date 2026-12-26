@@ -12,6 +12,7 @@ class FlClashApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        GlobalState.installCrashRecorder()
         UsageCollector.launch()
     }
 }
