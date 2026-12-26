@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.6 (2026-12-26)
+
+**Bug Fixes**
+
+- **weft** Bump concord to fix weft callback lifetime and reload (caf6990)
+
 ## v1.1.5 (2026-12-26)
 
 **Bug Fixes**
