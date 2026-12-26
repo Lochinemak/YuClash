@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.8 (2026-12-26)
+
+**Features**
+
+- **android** Log previous process exit reason and crash trace on launch (8cc6af9)
+
+**Bug Fixes**
+
+- **weft** Bundle weft inside shared concord_tsnet Go runtime (1f8b153)
+
 ## v1.1.7 (2026-12-26)
 
 **Bug Fixes**

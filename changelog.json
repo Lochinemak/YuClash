@@ -2,6 +2,34 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "1.1.8",
+      "tag": "v1.1.8",
+      "date": "2026-12-26",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "8cc6af9",
+              "scope": "android",
+              "text": "Log previous process exit reason and crash trace on launch"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "1f8b153",
+              "scope": "weft",
+              "text": "Bundle weft inside shared concord_tsnet Go runtime"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.1.7",
       "tag": "v1.1.7",
       "date": "2026-12-26",
