@@ -6,9 +6,6 @@ fn main() {
     let core_library = std::env::var("CORE_LIBRARY").unwrap_or_default();
     println!("cargo:rustc-env=CORE_LIBRARY={}", core_library);
     println!("cargo:rerun-if-env-changed=CORE_LIBRARY");
-    let core_weft_library = std::env::var("CORE_WEFT_LIBRARY").unwrap_or_default();
-    println!("cargo:rustc-env=CORE_WEFT_LIBRARY={}", core_weft_library);
-    println!("cargo:rerun-if-env-changed=CORE_WEFT_LIBRARY");
     println!("cargo:rerun-if-env-changed=CORE_SHA256");
     println!("cargo:rerun-if-env-changed=CORE_NAME");
 

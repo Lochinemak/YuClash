@@ -93,16 +93,10 @@ void main() {
           );
         },
         environment: {'CARGO_TARGET_DIR': inherited},
-      ).build(
-        target,
-        'core-sha256',
-        'concord_tsnet.dll',
-        weftLibrary: 'concord_weft.dll',
-      );
+      ).build(target, 'core-sha256', 'concord_tsnet.dll');
 
       expect(seen?['CORE_SHA256'], 'core-sha256');
       expect(seen?['CORE_LIBRARY'], 'concord_tsnet.dll');
-      expect(seen?['CORE_WEFT_LIBRARY'], 'concord_weft.dll');
     },
   );
 }

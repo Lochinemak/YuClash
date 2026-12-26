@@ -39,9 +39,8 @@ class RustBuilder {
   Future<({String path, List<String> inputs})> build(
     Target target,
     String coreSha256,
-    String library, {
-    String? weftLibrary,
-  }) async {
+    String library,
+  ) async {
     final triple = target.triple;
     final args = [
       'build',
@@ -55,7 +54,6 @@ class RustBuilder {
       'CORE_SHA256': coreSha256,
       'CORE_NAME': '$coreName${target.executableExtension}',
       'CORE_LIBRARY': library,
-      'CORE_WEFT_LIBRARY': weftLibrary ?? '',
       ...trimmedPathEnvironment(
         checkoutDir: rootDir,
         toolchainDir: _helperPath,

@@ -106,15 +106,6 @@ void main() {
         'inputs': {'files': <String>[], 'directories': <String>[]},
       };
       expect(DistManifest.read(write(good)).core.file, 'c');
-      expect(DistManifest.read(write(good)).weftLibrary, isNull);
-      final withWeft = {
-        ...good,
-        'weft': {'file': 'libconcord_weft.dylib', 'sha256': 'w'},
-      };
-      expect(
-        DistManifest.read(write(withWeft)).weftLibrary,
-        'libconcord_weft.dylib',
-      );
       expect(
         () => DistManifest.read(write({...good, 'schema': 2})),
         throwsA(isA<BuildException>()),

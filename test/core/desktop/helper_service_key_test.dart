@@ -117,11 +117,7 @@ void main() {
           output[1]!,
       ];
 
-      expect(copied, [
-        coreFileName,
-        tsnetLibraries[ReleaseOs.macos],
-        weftLibraries[ReleaseOs.macos],
-      ]);
+      expect(copied, [coreFileName, tsnetLibraries[ReleaseOs.macos]]);
       expect(staged, copied);
       expect(
         stage,
