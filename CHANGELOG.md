@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.5 (2026-12-26)
+
+**Bug Fixes**
+
+- **weft** Bundle libconcord_weft on macOS, Android and Windows helper (ea22824)
+
 ## v1.1.4 (2026-12-26)
 
 **Features**
