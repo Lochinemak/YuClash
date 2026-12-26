@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.7 (2026-12-26)
+
+**Bug Fixes**
+
+- **core** Harden Android weft FFI/JNI and use profile global-ua for proxy-providers (ee74340)
+
 ## v1.1.6 (2026-12-26)
 
 **Bug Fixes**

@@ -2,6 +2,24 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "1.1.7",
+      "tag": "v1.1.7",
+      "date": "2026-12-26",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "ee74340",
+              "scope": "core",
+              "text": "Harden Android weft FFI/JNI and use profile global-ua for proxy-providers"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.1.6",
       "tag": "v1.1.6",
       "date": "2026-12-26",
