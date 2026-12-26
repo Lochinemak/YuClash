@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.4 (2026-12-26)
+
+**Features**
+
+- **weft** Wire weft schema, tiers and library packaging (c1a51c0)
+
 ## v1.1.3 (2026-12-25)
 
 **Bug Fixes**
