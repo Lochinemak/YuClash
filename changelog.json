@@ -2,6 +2,24 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "1.1.9",
+      "tag": "v1.1.9",
+      "date": "2026-12-28",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "42057a3",
+              "scope": "concord",
+              "text": "Backport upstream macOS TUN, ping and process-matching, VLESS Vision, UDP, DNS, Wintun and transport fixes"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.1.8",
       "tag": "v1.1.8",
       "date": "2026-12-26",

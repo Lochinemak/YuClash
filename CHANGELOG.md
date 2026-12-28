@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.9 (2026-12-28)
+
+**Bug Fixes**
+
+- **concord** Backport upstream macOS TUN, ping and process-matching, VLESS Vision, UDP, DNS, Wintun and transport fixes (42057a3)
+
 ## v1.1.8 (2026-12-26)
 
 **Features**
