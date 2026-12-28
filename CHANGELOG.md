@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.10 (2026-12-28)
+
+**Features**
+
+- **update** Optional GitHub proxy for downloading update packages (4a2fb60)
+
 ## v1.1.9 (2026-12-28)
 
 **Bug Fixes**
