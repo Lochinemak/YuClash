@@ -229,6 +229,7 @@ class Request {
     required String tag,
     required String name,
     required String directory,
+    String? githubProxy,
     ProgressCallback? onReceiveProgress,
     CancelToken? cancelToken,
   }) async {
@@ -236,7 +237,7 @@ class Request {
     final sums = await _releaseFile(
       checksums,
       () => releaseDio.getUri<String>(
-        releaseAssetUri(tag, checksums),
+        releaseAssetUri(tag, checksums, githubProxy: githubProxy),
         options: Options(responseType: ResponseType.plain),
         cancelToken: cancelToken,
       ),
@@ -246,7 +247,7 @@ class Request {
       throw ReleaseFileMissingException(name);
     }
     final path = join(directory, name);
-    final uri = releaseAssetUri(tag, name);
+    final uri = releaseAssetUri(tag, name, githubProxy: githubProxy);
     await _releaseFile(name, () async {
       if (app case final android?) {
         await android.downloadFile(

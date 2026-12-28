@@ -308,6 +308,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateChannelPre => '预览版';
 
   @override
+  String get githubProxy => 'GitHub 代理';
+
+  @override
+  String get githubProxyUrl => '代理地址';
+
+  @override
+  String get githubProxyDesc =>
+      '下载更新安装包时通过 GitHub 代理加速，例如 https://ghproxy.io/。';
+
+  @override
+  String get notSet => '未设置';
+
+  @override
   String get checkCertificate => '校验 TLS 证书';
 
   @override

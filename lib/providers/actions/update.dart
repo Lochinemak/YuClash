@@ -204,10 +204,15 @@ class UpdateAction extends _$UpdateAction {
       await clearUpdateDownloads();
       await Directory(directory).create(recursive: true);
       var shown = 0;
+      final setting = ref.read(appSettingProvider);
+      final githubProxy = setting.githubProxyEnable
+          ? setting.githubProxyUrl
+          : null;
       final path = await request.downloadVerifiedRelease(
         tag: tag,
         name: name,
         directory: directory,
+        githubProxy: githubProxy,
         cancelToken: cancelToken,
         onReceiveProgress: (received, total) {
           // Every chunk would otherwise rebuild the status on its own frame.

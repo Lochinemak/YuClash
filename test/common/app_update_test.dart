@@ -1,11 +1,35 @@
 import 'dart:convert';
 import 'dart:ffi' show Abi;
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:dio/dio.dart';
 import 'package:fl_clash/common/app_update.dart';
+import 'package:fl_clash/common/constant.dart';
 import 'package:fl_clash/common/release_asset.dart';
+import 'package:fl_clash/common/request.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+class _RecordingAdapter implements HttpClientAdapter {
+  _RecordingAdapter(this.handler);
+
+  final ResponseBody Function(Uri uri) handler;
+  final List<Uri> requested = [];
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    requested.add(options.uri);
+    return handler(options.uri);
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
 
 void main() {
   String? nameOn(Abi abi, {required bool replaceable}) {
@@ -119,4 +143,109 @@ void main() {
     expect(arguments, containsAll(['/SILENT', '/SUPPRESSMSGBOXES']));
     expect(arguments, contains('/updatefrom=4242'));
   });
+
+  group('releaseAssetUri', () {
+    const tag = 'v0.9.4';
+    const name = 'YuClash-0.9.4-android-arm64.apk';
+    const direct =
+        'https://github.com/$repository/releases/download/$tag/$name';
+
+    test('uses github.com directly when proxy is absent or invalid', () {
+      for (final proxy in [null, '', '   ', 'ghproxy.io', 'ftp://ghproxy.io']) {
+        expect(
+          releaseAssetUri(tag, name, githubProxy: proxy).toString(),
+          direct,
+        );
+      }
+    });
+
+    test('prepends a normalized GitHub proxy prefix', () {
+      expect(
+        releaseAssetUri(
+          tag,
+          name,
+          githubProxy: 'https://ghproxy.io/',
+        ).toString(),
+        'https://ghproxy.io/$direct',
+      );
+      expect(
+        releaseAssetUri(
+          tag,
+          name,
+          githubProxy: '  https://ghproxy.io  ',
+        ).toString(),
+        'https://ghproxy.io/$direct',
+      );
+      expect(
+        releaseAssetUri(
+          tag,
+          name,
+          githubProxy: 'https://ghproxy.io///',
+        ).toString(),
+        'https://ghproxy.io/$direct',
+      );
+      expect(
+        releaseAssetUri(
+          tag,
+          name,
+          githubProxy: 'https://mirror.example.com/gh',
+        ).toString(),
+        'https://mirror.example.com/gh/$direct',
+      );
+      expect(
+        releaseAssetUri(
+          tag,
+          name,
+          githubProxy: 'https://mirror.example.com/proxy?url=',
+        ).toString(),
+        'https://mirror.example.com/proxy?url=$direct',
+      );
+    });
+  });
+
+  test(
+    'downloadVerifiedRelease routes checksum and asset through githubProxy',
+    () async {
+      const tag = 'v1.2.3';
+      final name = releaseAssetName(
+        version: '1.2.3',
+        os: ReleaseOs.android,
+        arch: ReleaseArch.arm64,
+        extension: 'apk',
+      );
+      final checksums = updateChecksumsName(tag);
+      final package = utf8.encode('proxied-package');
+      final digest = sha256.convert(package).toString();
+      final directory = await Directory.systemTemp.createTemp('proxy_release');
+      addTearDown(() => directory.delete(recursive: true));
+
+      final adapter = _RecordingAdapter((uri) {
+        if (uri.path.endsWith('/$checksums')) {
+          return ResponseBody.fromString('$digest  $name\n', 200);
+        }
+        if (uri.path.endsWith('/$name')) {
+          return ResponseBody.fromBytes(package, 200);
+        }
+        return ResponseBody.fromString('', 404);
+      });
+      final client = Request()..releaseDio.httpClientAdapter = adapter;
+
+      final path = await client.downloadVerifiedRelease(
+        tag: tag,
+        name: name,
+        directory: directory.path,
+        githubProxy: 'https://ghproxy.io/',
+      );
+
+      expect(await File(path).readAsBytes(), package);
+      expect(adapter.requested, [
+        Uri.parse(
+          'https://ghproxy.io/https://github.com/$repository/releases/download/$tag/$checksums',
+        ),
+        Uri.parse(
+          'https://ghproxy.io/https://github.com/$repository/releases/download/$tag/$name',
+        ),
+      ]);
+    },
+  );
 }

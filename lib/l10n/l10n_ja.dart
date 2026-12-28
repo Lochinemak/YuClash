@@ -308,6 +308,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updateChannelPre => 'プレリリース版';
 
   @override
+  String get githubProxy => 'GitHub プロキシ';
+
+  @override
+  String get githubProxyUrl => 'プロキシ URL';
+
+  @override
+  String get githubProxyDesc =>
+      'アップデートパッケージのダウンロード時に GitHub プロキシ（例: https://ghproxy.io/）を使用します。';
+
+  @override
+  String get notSet => '未設定';
+
+  @override
   String get checkCertificate => 'TLS証明書を検証';
 
   @override

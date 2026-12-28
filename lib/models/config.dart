@@ -321,6 +321,8 @@ abstract class AppSettingProps with _$AppSettingProps {
     @Default(true) bool floatingNavigationBar,
     @Default(true) bool autoCheckUpdate,
     @Default(UpdateChannel.stable) UpdateChannel updateChannel,
+    @Default(false) bool githubProxyEnable,
+    @Default('') String githubProxyUrl,
     @Default(true)
     @JsonKey(readValue: _readSidebarExpanded)
     bool sidebarExpanded,

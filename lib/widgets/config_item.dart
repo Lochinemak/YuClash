@@ -205,7 +205,9 @@ class ConfigTextItem extends _ConfigItem<String> {
     this.normalize,
     this.allowEmpty = false,
     this.emptyText,
+    this.hintText,
     super.leading,
+    super.minHeight,
   });
 
   final int? maxLength;
@@ -214,6 +216,7 @@ class ConfigTextItem extends _ConfigItem<String> {
   final String Function(String value)? normalize;
   final bool allowEmpty;
   final String? emptyText;
+  final String? hintText;
 
   String? _normalize(String? value) {
     if (value == null) {
@@ -234,11 +237,12 @@ class ConfigTextItem extends _ConfigItem<String> {
     final shown = value.isEmpty ? emptyText : value;
     return ListItem.input(
       leading: leading,
+      minTileHeight: minHeight,
       title: Text(label),
       subtitle: shown == null ? null : Text(shown),
       dialogTitle: label,
       value: value,
-      hintText: emptyText,
+      hintText: hintText ?? emptyText,
       maxLength: maxLength,
       keyboardType: keyboardType,
       validator: (text) {

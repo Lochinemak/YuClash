@@ -311,6 +311,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get updateChannelPre => 'Предварительный';
 
   @override
+  String get githubProxy => 'Прокси GitHub';
+
+  @override
+  String get githubProxyUrl => 'URL прокси';
+
+  @override
+  String get githubProxyDesc =>
+      'Использовать прокси GitHub (например, https://ghproxy.io/) при загрузке пакетов обновлений.';
+
+  @override
+  String get notSet => 'Не задано';
+
+  @override
   String get checkCertificate => 'Проверять TLS-сертификаты';
 
   @override

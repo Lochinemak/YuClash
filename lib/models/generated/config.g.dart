@@ -51,6 +51,8 @@ _AppSettingProps _$AppSettingPropsFromJson(
   updateChannel:
       $enumDecodeNullable(_$UpdateChannelEnumMap, json['updateChannel']) ??
       UpdateChannel.stable,
+  githubProxyEnable: json['githubProxyEnable'] as bool? ?? false,
+  githubProxyUrl: json['githubProxyUrl'] as String? ?? '',
   sidebarExpanded:
       _readSidebarExpanded(json, 'sidebarExpanded') as bool? ?? true,
   acceptedDisclaimerVersion:
@@ -134,6 +136,8 @@ Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
       'floatingNavigationBar': instance.floatingNavigationBar,
       'autoCheckUpdate': instance.autoCheckUpdate,
       'updateChannel': _$UpdateChannelEnumMap[instance.updateChannel]!,
+      'githubProxyEnable': instance.githubProxyEnable,
+      'githubProxyUrl': instance.githubProxyUrl,
       'sidebarExpanded': instance.sidebarExpanded,
       'acceptedDisclaimerVersion': instance.acceptedDisclaimerVersion,
       'minimizeOnExit': instance.minimizeOnExit,

@@ -310,6 +310,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get updateChannelPre => 'Préversion';
 
   @override
+  String get githubProxy => 'Proxy GitHub';
+
+  @override
+  String get githubProxyUrl => 'URL du proxy';
+
+  @override
+  String get githubProxyDesc =>
+      'Utiliser un proxy GitHub (par ex. https://ghproxy.io/) pour télécharger les paquets de mise à jour.';
+
+  @override
+  String get notSet => 'Non défini';
+
+  @override
   String get checkCertificate => 'Vérifier les certificats TLS';
 
   @override

@@ -687,6 +687,30 @@ abstract class AppLocalizations {
   /// **'Prerelease'**
   String get updateChannelPre;
 
+  /// No description provided for @githubProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub proxy'**
+  String get githubProxy;
+
+  /// No description provided for @githubProxyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy URL'**
+  String get githubProxyUrl;
+
+  /// No description provided for @githubProxyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a GitHub proxy (e.g. https://ghproxy.io/) when downloading update packages.'**
+  String get githubProxyDesc;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
   /// No description provided for @checkCertificate.
   ///
   /// In en, this message translates to:

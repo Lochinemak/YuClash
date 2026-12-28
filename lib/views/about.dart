@@ -53,6 +53,76 @@ class AboutView extends ConsumerWidget {
     );
   }
 
+  Widget _buildUpdateSection(
+    BuildContext context,
+    WidgetRef ref,
+    Widget Function(Glyph) buildLeading,
+    double? badgeRowHeight,
+  ) {
+    final appLocalizations = context.appLocalizations;
+    final githubProxyEnable = ref.watch(
+      appSettingProvider.select((state) => state.githubProxyEnable),
+    );
+    return generateSection(
+      title: appLocalizations.update,
+      footer: githubProxyEnable ? appLocalizations.githubProxyDesc : null,
+      items: [
+        ConfigToggleItem(
+          leading: buildLeading(AppGlyphs.autoCheckUpdate),
+          minHeight: badgeRowHeight,
+          title: (l) => l.autoCheckUpdate,
+          selector: appSettingProvider.select((state) => state.autoCheckUpdate),
+          onChanged: (ref, value) => ref
+              .read(appSettingProvider.notifier)
+              .update((state) => state.copyWith(autoCheckUpdate: value)),
+        ),
+        ConfigOptionsItem<UpdateChannel>(
+          leading: buildLeading(AppGlyphs.updateChannel),
+          minHeight: badgeRowHeight,
+          title: (l) => l.updateChannel,
+          options: UpdateChannel.values,
+          textBuilder: (channel) => channel.label,
+          selector: appSettingProvider.select((state) => state.updateChannel),
+          onChanged: (ref, value) => ref
+              .read(appSettingProvider.notifier)
+              .update((state) => state.copyWith(updateChannel: value)),
+        ),
+        ConfigToggleItem(
+          leading: buildLeading(AppGlyphs.cloudDownload),
+          minHeight: badgeRowHeight,
+          title: (l) => l.githubProxy,
+          selector: appSettingProvider.select(
+            (state) => state.githubProxyEnable,
+          ),
+          onChanged: (ref, value) => ref
+              .read(appSettingProvider.notifier)
+              .update((state) => state.copyWith(githubProxyEnable: value)),
+        ),
+        if (githubProxyEnable)
+          ConfigTextItem(
+            leading: buildLeading(AppGlyphs.link),
+            minHeight: badgeRowHeight,
+            title: (l) => l.githubProxyUrl,
+            selector: appSettingProvider.select(
+              (state) => state.githubProxyUrl,
+            ),
+            maxLength: TextInputLimits.url,
+            keyboardType: TextInputType.url,
+            allowEmpty: true,
+            emptyText: appLocalizations.notSet,
+            hintText: 'https://ghproxy.io/',
+            normalize: (value) => value.trim(),
+            validator: (value, l) => httpUri(value ?? '') != null
+                ? null
+                : l.urlTip(l.githubProxyUrl),
+            onChanged: (ref, value) => ref
+                .read(appSettingProvider.notifier)
+                .update((state) => state.copyWith(githubProxyUrl: value)),
+          ),
+      ],
+    );
+  }
+
   Widget _buildMoreSection(
     BuildContext context,
     Widget Function(Glyph) buildLeading,
@@ -78,12 +148,6 @@ class AboutView extends ConsumerWidget {
           title: appLocalizations.ui,
           url: 'https://github.com/chen08209/prism_ui',
           label: 'github.com/chen08209/prism_ui',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.send),
-          title: 'Telegram',
-          url: 'https://t.me/+G-veVtwBOl4wODc1',
-          label: 't.me/+G-veVtwBOl4wODc1',
         ),
       ],
     );
@@ -151,35 +215,7 @@ class AboutView extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 8),
-          generateSection(
-            title: appLocalizations.update,
-            items: [
-              ConfigToggleItem(
-                leading: buildLeading(AppGlyphs.autoCheckUpdate),
-                minHeight: badgeRowHeight,
-                title: (l) => l.autoCheckUpdate,
-                selector: appSettingProvider.select(
-                  (state) => state.autoCheckUpdate,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(autoCheckUpdate: value)),
-              ),
-              ConfigOptionsItem<UpdateChannel>(
-                leading: buildLeading(AppGlyphs.updateChannel),
-                minHeight: badgeRowHeight,
-                title: (l) => l.updateChannel,
-                options: UpdateChannel.values,
-                textBuilder: (channel) => channel.label,
-                selector: appSettingProvider.select(
-                  (state) => state.updateChannel,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(updateChannel: value)),
-              ),
-            ],
-          ),
+          _buildUpdateSection(context, ref, buildLeading, badgeRowHeight),
           _buildMoreSection(context, buildLeading),
           generateSection(
             title: appLocalizations.otherContributors,

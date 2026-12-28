@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import 'package:fl_clash/common/constant.dart';
 import 'package:fl_clash/common/file.dart';
 import 'package:fl_clash/common/macos_update.dart';
+import 'package:fl_clash/common/network.dart';
 import 'package:fl_clash/common/path.dart';
 import 'package:fl_clash/common/print.dart';
 import 'package:fl_clash/common/release_asset.dart';
@@ -128,8 +129,28 @@ Future<bool> openReleasePage(String tag) {
   );
 }
 
-Uri releaseAssetUri(String tag, String name) {
-  return Uri.https('github.com', '/$repository/releases/download/$tag/$name');
+String? _normalizeGithubProxy(String? proxy) {
+  final trimmed = proxy?.trim() ?? '';
+  if (trimmed.isEmpty || httpUri(trimmed) == null) {
+    return null;
+  }
+  if (trimmed.endsWith('/')) {
+    return trimmed.replaceFirst(RegExp(r'/+$'), '/');
+  }
+  if (trimmed.endsWith('?') || trimmed.endsWith('=') || trimmed.endsWith('&')) {
+    return trimmed;
+  }
+  return '$trimmed/';
+}
+
+Uri releaseAssetUri(String tag, String name, {String? githubProxy}) {
+  final uri = Uri.https(
+    'github.com',
+    '/$repository/releases/download/$tag/$name',
+  );
+  final prefix = _normalizeGithubProxy(githubProxy);
+  if (prefix == null) return uri;
+  return Uri.tryParse('$prefix$uri') ?? uri;
 }
 
 Future<String> fileSha256(String path) {

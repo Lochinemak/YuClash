@@ -308,6 +308,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateChannelPre => '프리릴리스';
 
   @override
+  String get githubProxy => 'GitHub 프록시';
+
+  @override
+  String get githubProxyUrl => '프록시 URL';
+
+  @override
+  String get githubProxyDesc =>
+      '업데이트 패키지를 다운로드할 때 GitHub 프록시(예: https://ghproxy.io/)를 사용합니다.';
+
+  @override
+  String get notSet => '설정되지 않음';
+
+  @override
   String get checkCertificate => 'TLS 인증서 검증';
 
   @override
