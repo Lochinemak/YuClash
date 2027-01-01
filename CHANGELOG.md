@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.13 (2027-01-01)
+
+**Bug Fixes**
+
+- **ci** Pass V2BOARD_BASE_URL secret to package build step (320aed4)
+
 ## v1.1.12 (2027-01-01)
 
 **Bug Fixes**
