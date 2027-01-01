@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.12 (2027-01-01)
+
+**Bug Fixes**
+
+- **minimal** Map bolt glyph tone to settings and update tools section test (69cc9aa)
+
 ## v1.1.11 (2027-01-01)
 
 **Features**
