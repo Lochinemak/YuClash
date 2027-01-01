@@ -2,6 +2,24 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "1.1.11",
+      "tag": "v1.1.11",
+      "date": "2027-01-01",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "25a35df",
+              "scope": "minimal",
+              "text": "Add minimal mode with status, outbound mode, and primary node cards"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.1.10",
       "tag": "v1.1.10",
       "date": "2026-12-28",

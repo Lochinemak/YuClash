@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.11 (2027-01-01)
+
+**Features**
+
+- **minimal** Add minimal mode with status, outbound mode, and primary node cards (25a35df)
+
 ## v1.1.10 (2026-12-28)
 
 **Features**
