@@ -5676,4 +5676,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get networkException =>
       'Erreur réseau, vérifiez votre connexion et réessayez';
+
+  @override
+  String get minimalMode => 'Mode minimaliste';
+
+  @override
+  String get minimalModeDesc =>
+      'Afficher uniquement les commandes essentielles';
+
+  @override
+  String get exitMinimalMode => 'Quitter le mode minimaliste';
+
+  @override
+  String get currentNode => 'Nœud actuel';
+
+  @override
+  String get noNodeToSelect => 'Aucun nœud disponible';
+
+  @override
+  String get directModeNoNode =>
+      'La sélection de nœud n’est pas disponible en mode direct';
+
+  @override
+  String get backToDefaultModeToAddProfile =>
+      'Revenir au mode par défaut pour ajouter un profil';
 }

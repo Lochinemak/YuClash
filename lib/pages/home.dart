@@ -7,6 +7,7 @@ import 'package:fl_clash/manager/app_manager.dart';
 import 'package:fl_clash/models/common.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:fl_clash/views/minimal/minimal.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
@@ -27,27 +28,32 @@ class HomePage extends ConsumerWidget {
     if (!hasViewSize) {
       return ColoredBox(color: SurfaceLevel.page.colorOf(context.colorScheme));
     }
+    final minimalMode = ref.watch(
+      appSettingProvider.select((state) => state.minimalMode),
+    );
     return HomeBackScopeContainer(
-      child: AppSidebarContainer(
-        child: _HomeShell(
-          child: Consumer(
-            builder: (_, ref, _) {
-              final navigationItems = ref.watch(homePagesProvider).value;
-              return _HomePageView(
-                navigationItems: navigationItems,
-                pageBuilder: (_, index) {
-                  final navigationItem = navigationItems[index];
-                  return _NavigationPage(
-                    key: ValueKey(navigationItem.label),
-                    item: navigationItem,
-                    view: navigationItem.builder(context),
-                  );
-                },
-              );
-            },
-          ),
-        ),
-      ),
+      child: minimalMode
+          ? const MinimalHomePage()
+          : AppSidebarContainer(
+              child: _HomeShell(
+                child: Consumer(
+                  builder: (_, ref, _) {
+                    final navigationItems = ref.watch(homePagesProvider).value;
+                    return _HomePageView(
+                      navigationItems: navigationItems,
+                      pageBuilder: (_, index) {
+                        final navigationItem = navigationItems[index];
+                        return _NavigationPage(
+                          key: ValueKey(navigationItem.label),
+                          item: navigationItem,
+                          view: navigationItem.builder(context),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
     );
   }
 }
@@ -600,7 +606,9 @@ class HomeBackScopeContainer extends ConsumerWidget {
           return false;
         }
         if (!context.mounted) return false;
-        if (system.isTV && pageLabel != PageLabel.dashboard) {
+        if (!ref.read(appSettingProvider).minimalMode &&
+            system.isTV &&
+            pageLabel != PageLabel.dashboard) {
           ref
               .read(currentPageLabelProvider.notifier)
               .toPage(PageLabel.dashboard);

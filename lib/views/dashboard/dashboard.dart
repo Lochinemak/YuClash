@@ -109,6 +109,18 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
             onPressed: () => _edit(layout),
           ),
       ],
+      menuItems: [
+        if (!editing)
+          PopupMenuItem(
+            glyph: AppGlyphs.bolt,
+            label: appLocalizations.minimalMode,
+            onPressed: () {
+              ref
+                  .read(appSettingProvider.notifier)
+                  .update((state) => state.copyWith(minimalMode: true));
+            },
+          ),
+      ],
       // The providers learn a resize a frame late, too late for the cards.
       body: LayoutBuilder(
         builder: (context, constraints) {

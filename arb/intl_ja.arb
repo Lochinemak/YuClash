@@ -1621,5 +1621,12 @@
   "invalidV2boardSubscriptionUrl": "V2Board から無効な購読 URL が返されました",
   "invalidV2boardResponse": "V2Board サーバーから無効な応答が返されました",
   "missingV2boardSubscriptionUrl": "V2Board アカウントに購読 URL がありません",
-  "networkException": "ネットワークエラーです。接続を確認してから再試行してください"
+  "networkException": "ネットワークエラーです。接続を確認してから再試行してください",
+  "minimalMode": "ミニマルモード",
+  "minimalModeDesc": "基本機能のみを表示します",
+  "exitMinimalMode": "ミニマルモードを終了",
+  "currentNode": "現在のノード",
+  "noNodeToSelect": "選択できるノードがありません",
+  "directModeNoNode": "ダイレクトモードではノードを選択できません",
+  "backToDefaultModeToAddProfile": "通常モードに戻ってプロファイルを追加"
 }

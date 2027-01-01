@@ -1621,5 +1621,12 @@
   "invalidV2boardSubscriptionUrl": "V2Board a renvoyé une URL d’abonnement invalide",
   "invalidV2boardResponse": "Le serveur V2Board a renvoyé une réponse invalide",
   "missingV2boardSubscriptionUrl": "Le compte V2Board n’a pas d’URL d’abonnement",
-  "networkException": "Erreur réseau, vérifiez votre connexion et réessayez"
+  "networkException": "Erreur réseau, vérifiez votre connexion et réessayez",
+  "minimalMode": "Mode minimaliste",
+  "minimalModeDesc": "Afficher uniquement les commandes essentielles",
+  "exitMinimalMode": "Quitter le mode minimaliste",
+  "currentNode": "Nœud actuel",
+  "noNodeToSelect": "Aucun nœud disponible",
+  "directModeNoNode": "La sélection de nœud n’est pas disponible en mode direct",
+  "backToDefaultModeToAddProfile": "Revenir au mode par défaut pour ajouter un profil"
 }

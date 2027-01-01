@@ -5310,4 +5310,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get networkException => '网络异常，请检查连接后重试';
+
+  @override
+  String get minimalMode => '极简模式';
+
+  @override
+  String get minimalModeDesc => '仅展示最基本的功能';
+
+  @override
+  String get exitMinimalMode => '退出极简模式';
+
+  @override
+  String get currentNode => '当前节点';
+
+  @override
+  String get noNodeToSelect => '暂无可选节点';
+
+  @override
+  String get directModeNoNode => '直连模式下无需选择节点';
+
+  @override
+  String get backToDefaultModeToAddProfile => '返回默认模式添加配置';
 }

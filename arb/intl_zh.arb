@@ -1621,5 +1621,12 @@
   "invalidV2boardSubscriptionUrl": "V2Board 返回了无效的订阅链接",
   "invalidV2boardResponse": "V2Board 服务器返回了无效响应",
   "missingV2boardSubscriptionUrl": "V2Board 账号未提供订阅链接",
-  "networkException": "网络异常，请检查连接后重试"
+  "networkException": "网络异常，请检查连接后重试",
+  "minimalMode": "极简模式",
+  "minimalModeDesc": "仅展示最基本的功能",
+  "exitMinimalMode": "退出极简模式",
+  "currentNode": "当前节点",
+  "noNodeToSelect": "暂无可选节点",
+  "directModeNoNode": "直连模式下无需选择节点",
+  "backToDefaultModeToAddProfile": "返回默认模式添加配置"
 }

@@ -5673,4 +5673,27 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get networkException =>
       'Error de red, compruebe la conexión e inténtelo de nuevo';
+
+  @override
+  String get minimalMode => 'Modo minimalista';
+
+  @override
+  String get minimalModeDesc => 'Mostrar solo los controles esenciales';
+
+  @override
+  String get exitMinimalMode => 'Salir del modo minimalista';
+
+  @override
+  String get currentNode => 'Nodo actual';
+
+  @override
+  String get noNodeToSelect => 'No hay nodos disponibles';
+
+  @override
+  String get directModeNoNode =>
+      'La selección de nodos no está disponible en modo directo';
+
+  @override
+  String get backToDefaultModeToAddProfile =>
+      'Volver al modo predeterminado para añadir un perfil';
 }

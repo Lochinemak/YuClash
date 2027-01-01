@@ -1621,5 +1621,12 @@
   "invalidV2boardSubscriptionUrl": "V2Board devolvió una URL de suscripción no válida",
   "invalidV2boardResponse": "El servidor V2Board devolvió una respuesta no válida",
   "missingV2boardSubscriptionUrl": "La cuenta de V2Board no tiene URL de suscripción",
-  "networkException": "Error de red, compruebe la conexión e inténtelo de nuevo"
+  "networkException": "Error de red, compruebe la conexión e inténtelo de nuevo",
+  "minimalMode": "Modo minimalista",
+  "minimalModeDesc": "Mostrar solo los controles esenciales",
+  "exitMinimalMode": "Salir del modo minimalista",
+  "currentNode": "Nodo actual",
+  "noNodeToSelect": "No hay nodos disponibles",
+  "directModeNoNode": "La selección de nodos no está disponible en modo directo",
+  "backToDefaultModeToAddProfile": "Volver al modo predeterminado para añadir un perfil"
 }

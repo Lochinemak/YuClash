@@ -255,6 +255,22 @@ List<DashboardWidget> dashboardWidgetsFromJson(
   return {DashboardWidget.currentOutbound, ...kept}.toList();
 }
 
+const List<MinimalCard> defaultMinimalCards = [
+  MinimalCard.outboundMode,
+  MinimalCard.currentNode,
+];
+
+List<MinimalCard> minimalCardsFromJson(List<dynamic>? raw) {
+  if (raw == null) {
+    return defaultMinimalCards;
+  }
+  final byName = MinimalCard.values.asNameMap();
+  return {
+    for (final item in raw)
+      if (item is String) ?byName[item],
+  }.toList();
+}
+
 Object? _readSidebarExpanded(Map<dynamic, dynamic> json, String key) {
   return json.containsKey(key) ? json[key] : json['showLabel'];
 }
@@ -319,6 +335,10 @@ abstract class AppSettingProps with _$AppSettingProps {
     @JsonKey(readValue: _readTabAnimation)
     TabAnimation tabAnimation,
     @Default(true) bool floatingNavigationBar,
+    @Default(false) bool minimalMode,
+    @Default(defaultMinimalCards)
+    @JsonKey(fromJson: minimalCardsFromJson)
+    List<MinimalCard> minimalCards,
     @Default(true) bool autoCheckUpdate,
     @Default(UpdateChannel.stable) UpdateChannel updateChannel,
     @Default(false) bool githubProxyEnable,

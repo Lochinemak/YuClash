@@ -5624,4 +5624,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get networkException =>
       'Ошибка сети. Проверьте подключение и повторите попытку';
+
+  @override
+  String get minimalMode => 'Минималистичный режим';
+
+  @override
+  String get minimalModeDesc => 'Показывать только основные элементы';
+
+  @override
+  String get exitMinimalMode => 'Выйти из минималистичного режима';
+
+  @override
+  String get currentNode => 'Текущий узел';
+
+  @override
+  String get noNodeToSelect => 'Нет доступных узлов';
+
+  @override
+  String get directModeNoNode => 'Выбор узла недоступен в прямом режиме';
+
+  @override
+  String get backToDefaultModeToAddProfile =>
+      'Вернуться в обычный режим, чтобы добавить профиль';
 }

@@ -1621,5 +1621,12 @@
   "invalidV2boardSubscriptionUrl": "V2Board вернул некорректный URL подписки",
   "invalidV2boardResponse": "Сервер V2Board вернул некорректный ответ",
   "missingV2boardSubscriptionUrl": "Для учетной записи V2Board отсутствует URL подписки",
-  "networkException": "Ошибка сети. Проверьте подключение и повторите попытку"
+  "networkException": "Ошибка сети. Проверьте подключение и повторите попытку",
+  "minimalMode": "Минималистичный режим",
+  "minimalModeDesc": "Показывать только основные элементы",
+  "exitMinimalMode": "Выйти из минималистичного режима",
+  "currentNode": "Текущий узел",
+  "noNodeToSelect": "Нет доступных узлов",
+  "directModeNoNode": "Выбор узла недоступен в прямом режиме",
+  "backToDefaultModeToAddProfile": "Вернуться в обычный режим, чтобы добавить профиль"
 }

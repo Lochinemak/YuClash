@@ -475,6 +475,9 @@ enum DashboardWidget {
 /// How [DashboardWidget.currentOutbound] looks: its backdrop and start button.
 enum StatusCardStyle { classic, bloom }
 
+/// Optional cards shown below the status card in minimal mode.
+enum MinimalCard { outboundMode, currentNode }
+
 enum UsagePeriod { day, week, month }
 
 enum RequestsSegment { connections, http, dns }

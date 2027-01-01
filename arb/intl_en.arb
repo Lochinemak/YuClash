@@ -1832,5 +1832,12 @@
   "invalidV2boardSubscriptionUrl": "V2Board returned an invalid subscription URL",
   "invalidV2boardResponse": "The V2Board server returned an invalid response",
   "missingV2boardSubscriptionUrl": "The V2Board account has no subscription URL",
-  "networkException": "Network error, please check your connection and try again"
+  "networkException": "Network error, please check your connection and try again",
+  "minimalMode": "Minimal mode",
+  "minimalModeDesc": "Show only essential controls",
+  "exitMinimalMode": "Exit minimal mode",
+  "currentNode": "Current node",
+  "noNodeToSelect": "No node available",
+  "directModeNoNode": "Node selection is unavailable in direct mode",
+  "backToDefaultModeToAddProfile": "Return to default mode to add a profile"
 }

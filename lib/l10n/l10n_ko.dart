@@ -5446,4 +5446,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get networkException => '네트워크 오류입니다. 연결을 확인한 후 다시 시도하세요';
+
+  @override
+  String get minimalMode => '미니멀 모드';
+
+  @override
+  String get minimalModeDesc => '필수 기능만 표시합니다';
+
+  @override
+  String get exitMinimalMode => '미니멀 모드 종료';
+
+  @override
+  String get currentNode => '현재 노드';
+
+  @override
+  String get noNodeToSelect => '선택할 수 있는 노드가 없습니다';
+
+  @override
+  String get directModeNoNode => '직접 연결 모드에서는 노드를 선택할 수 없습니다';
+
+  @override
+  String get backToDefaultModeToAddProfile => '기본 모드로 돌아가 프로필 추가';
 }

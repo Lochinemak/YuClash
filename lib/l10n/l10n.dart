@@ -83,7 +83,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -91,7 +92,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -9842,6 +9845,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Network error, please check your connection and try again'**
   String get networkException;
+
+  /// No description provided for @minimalMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal mode'**
+  String get minimalMode;
+
+  /// No description provided for @minimalModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show only essential controls'**
+  String get minimalModeDesc;
+
+  /// No description provided for @exitMinimalMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit minimal mode'**
+  String get exitMinimalMode;
+
+  /// No description provided for @currentNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Current node'**
+  String get currentNode;
+
+  /// No description provided for @noNodeToSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'No node available'**
+  String get noNodeToSelect;
+
+  /// No description provided for @directModeNoNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Node selection is unavailable in direct mode'**
+  String get directModeNoNode;
+
+  /// No description provided for @backToDefaultModeToAddProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to default mode to add a profile'**
+  String get backToDefaultModeToAddProfile;
 }
 
 class _AppLocalizationsDelegate

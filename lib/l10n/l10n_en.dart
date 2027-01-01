@@ -5615,4 +5615,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get networkException =>
       'Network error, please check your connection and try again';
+
+  @override
+  String get minimalMode => 'Minimal mode';
+
+  @override
+  String get minimalModeDesc => 'Show only essential controls';
+
+  @override
+  String get exitMinimalMode => 'Exit minimal mode';
+
+  @override
+  String get currentNode => 'Current node';
+
+  @override
+  String get noNodeToSelect => 'No node available';
+
+  @override
+  String get directModeNoNode => 'Node selection is unavailable in direct mode';
+
+  @override
+  String get backToDefaultModeToAddProfile =>
+      'Return to default mode to add a profile';
 }

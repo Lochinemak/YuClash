@@ -47,6 +47,10 @@ _AppSettingProps _$AppSettingPropsFromJson(
       ) ??
       TabAnimation.fade,
   floatingNavigationBar: json['floatingNavigationBar'] as bool? ?? true,
+  minimalMode: json['minimalMode'] as bool? ?? false,
+  minimalCards: json['minimalCards'] == null
+      ? defaultMinimalCards
+      : minimalCardsFromJson(json['minimalCards'] as List?),
   autoCheckUpdate: json['autoCheckUpdate'] as bool? ?? true,
   updateChannel:
       $enumDecodeNullable(_$UpdateChannelEnumMap, json['updateChannel']) ??
@@ -134,6 +138,10 @@ Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
       'delayTestTimeout': instance.delayTestTimeout,
       'tabAnimation': _$TabAnimationEnumMap[instance.tabAnimation]!,
       'floatingNavigationBar': instance.floatingNavigationBar,
+      'minimalMode': instance.minimalMode,
+      'minimalCards': instance.minimalCards
+          .map((e) => _$MinimalCardEnumMap[e]!)
+          .toList(),
       'autoCheckUpdate': instance.autoCheckUpdate,
       'updateChannel': _$UpdateChannelEnumMap[instance.updateChannel]!,
       'githubProxyEnable': instance.githubProxyEnable,
@@ -204,6 +212,11 @@ const _$DashboardWidgetEnumMap = {
   DashboardWidget.intranetIp: 'intranetIp',
   DashboardWidget.memoryInfo: 'memoryInfo',
   DashboardWidget.usageToday: 'usageToday',
+};
+
+const _$MinimalCardEnumMap = {
+  MinimalCard.outboundMode: 'outboundMode',
+  MinimalCard.currentNode: 'currentNode',
 };
 
 _RequestsViewProps _$RequestsViewPropsFromJson(Map<String, dynamic> json) =>

@@ -5359,4 +5359,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get networkException => 'ネットワークエラーです。接続を確認してから再試行してください';
+
+  @override
+  String get minimalMode => 'ミニマルモード';
+
+  @override
+  String get minimalModeDesc => '基本機能のみを表示します';
+
+  @override
+  String get exitMinimalMode => 'ミニマルモードを終了';
+
+  @override
+  String get currentNode => '現在のノード';
+
+  @override
+  String get noNodeToSelect => '選択できるノードがありません';
+
+  @override
+  String get directModeNoNode => 'ダイレクトモードではノードを選択できません';
+
+  @override
+  String get backToDefaultModeToAddProfile => '通常モードに戻ってプロファイルを追加';
 }

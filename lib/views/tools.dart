@@ -81,6 +81,7 @@ class _ToolViewState extends ConsumerState<ToolsView> {
       items: [
         const _LocaleItem(),
         const _ThemeItem(),
+        const _MinimalModeItem(),
         if (system.isDesktop) const _HotkeyItem(),
         const _BackupItem(),
         const _GeneralItem(),
@@ -162,6 +163,33 @@ class _ThemeItem extends StatelessWidget {
       leading: const GlyphIcon(AppGlyphs.paintbrush),
       title: Text(context.appLocalizations.theme),
       widget: const ThemeView(),
+    );
+  }
+}
+
+class _MinimalModeItem extends ConsumerWidget {
+  const _MinimalModeItem();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final minimalMode = ref.watch(
+      appSettingProvider.select((state) => state.minimalMode),
+    );
+    return ListItem.toggle(
+      leading: const GlyphIcon(AppGlyphs.bolt),
+      title: Text(context.appLocalizations.minimalMode),
+      subtitle: Text(context.appLocalizations.minimalModeDesc),
+      value: minimalMode,
+      onChanged: (value) {
+        if (value) {
+          ref
+              .read(currentPageLabelProvider.notifier)
+              .toPage(PageLabel.dashboard);
+        }
+        ref
+            .read(appSettingProvider.notifier)
+            .update((state) => state.copyWith(minimalMode: value));
+      },
     );
   }
 }
